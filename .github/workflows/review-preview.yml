@@ -1,0 +1,72 @@
+name: Website preview (review only)
+on:
+  push:
+    branches:
+      - web/preview-20261214
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Capture review screenshots and test inquiry
+        run: |
+          mkdir -p preview
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/website-preview-server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const results = [];
+            const pages = ['index.html','services.html','kit-assembly.html','medical-supplies.html','form.html'];
+            for (const [device, viewport] of Object.entries({desktop:{width:1440,height:960},mobile:{width:390,height:844}})) {
+              const context = await browser.newContext({viewport, reducedMotion:'reduce', deviceScaleFactor:1});
+              for (const name of pages) {
+                const page = await context.newPage();
+                const errors = [];
+                page.on('pageerror', err => errors.push(err.message));
+                await page.goto('http://127.0.0.1:8765/'+name,{waitUntil:'domcontentloaded',timeout:30000});
+                await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))]);});
+                await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,50));}window.scrollTo(0,0);});
+                await page.waitForTimeout(1000);
+                const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+                await page.screenshot({path:'preview/'+device+'-'+name.replace('.html','')+'.png',fullPage:true,animations:'disabled',timeout:45000});
+                results.push({device,page:name,overflow,errors});
+                await page.close();
+              }
+              await context.close();
+            }
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            await page.goto('http://127.0.0.1:8765/form.html?service=supply&category=02#consultation');
+            await page.locator('#detail0').waitFor();
+            const prefill=await page.locator('#detail0').inputValue();
+            await page.locator('#company').fill('TEST');
+            await page.locator('#person').fill('TEST');
+            await page.locator('#email').fill('test@example.invalid');
+            await page.locator('#consent').check();
+            await page.locator('#prepare').click();
+            const draft=await page.locator('#draftText').inputValue();
+            results.push({test:'inquiry draft only, no send',prefill,passed:prefill==='検体輸送ラック'&&draft.includes('TEST')});
+            fs.writeFileSync('preview/results.json',JSON.stringify(results,null,2));
+            console.log(JSON.stringify(results,null,2));
+            await browser.close();
+          })().catch(err=>{console.error(err);process.exit(1)});
+          JS
+      - name: Upload preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-review-preview
+          path: preview/
+          retention-days: 7
