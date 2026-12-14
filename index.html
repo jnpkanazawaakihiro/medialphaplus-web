@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>株式会社MEDI ALPHA PLUS | 命を運ぶプロフェッショナル</title>
+  <title>医療専門輸送・検体輸送・検査キット作成代行 | MEDI ALPHA PLUS</title>
+  <meta name="description" content="株式会社MEDI ALPHA PLUSは、検査会社・医療機関・SMO・CRO・研究機関向けに検体輸送・治験輸送・定期集配、検査キット作成代行、医療資材調達、医療物流支援をご提案します。">
+  <link rel="canonical" href="https://www.medialphaplus.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="医療専門輸送・検体輸送・検査キット作成代行 | MEDI ALPHA PLUS">
+  <meta property="og:description" content="株式会社MEDI ALPHA PLUSは、検査会社・医療機関・SMO・CRO・研究機関向けに検体輸送・治験輸送・定期集配、検査キット作成代行、医療資材調達、医療物流支援をご提案します。">
+  <meta property="og:url" content="https://www.medialphaplus.com/">
+  <meta property="og:site_name" content="MEDI ALPHA PLUS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.medialphaplus.com/images/iryouyusou.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.medialphaplus.com/#organization","name":"株式会社MEDI ALPHA PLUS","url":"https://www.medialphaplus.com/","telephone":"+81-120-843-297","email":"info@medialphaplus.com"},{"@type":"WebSite","@id":"https://www.medialphaplus.com/#website","url":"https://www.medialphaplus.com/","name":"MEDI ALPHA PLUS","inLanguage":"ja","publisher":{"@id":"https://www.medialphaplus.com/#organization"}}]}</script>
   <!-- YouTube IFrame API を最優先で読み込み（ヒーロー動画の即時再生のため） -->
   <script src="https://www.youtube.com/iframe_api"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Zen+Old+Mincho:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
@@ -1729,7 +1740,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       SERVICES — 3つの事業（高級感リニューアル）
+       SERVICES — 4つの事業（高級感リニューアル）
     ═══════════════════════════════════════════ */
     #services {
       background: #0a1628;
@@ -1764,7 +1775,7 @@
       z-index: 0;
     }
 
-    /* ── 大見出し（"3"＋つの事業） ── */
+    /* ── 大見出し（"4"＋つの事業） ── */
     .srv-header {
       text-align: center;
       margin-bottom: 72px;
@@ -1839,11 +1850,11 @@
       margin-top: 12px;
     }
 
-    /* ── 3枚の丸フォトカード ── */
+    /* ── 4枚の丸フォトカード ── */
     .srv-circles {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 3vw, 48px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 28px);
       margin-bottom: 80px;
       position: relative;
       z-index: 1;
@@ -1862,8 +1873,9 @@
 
     /* ── 丸写真リング本体 ── */
     .srv-circle-ring {
-      width: clamp(220px, 24vw, 320px);
-      height: clamp(220px, 24vw, 320px);
+      width: min(100%, 280px);
+      height: auto;
+      aspect-ratio: 1;
       border-radius: 50%;
       position: relative;
       overflow: hidden;
@@ -1929,7 +1941,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px;
+      padding: 20px 14px;
       z-index: 2;
       transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
     }
@@ -1946,7 +1958,7 @@
     }
     .srv-circle-title {
       font-family: 'Zen Old Mincho', serif;
-      font-size: clamp(18px, 2vw, 25px);
+      font-size: clamp(17px, 1.7vw, 24px);
       font-weight: 900;
       color: #fff;
       letter-spacing: 0.06em;
@@ -2271,21 +2283,23 @@
       aspect-ratio: 16/7;
     }
 
+    .srv-circle-card:focus-visible, .srv-thumb:focus-visible { outline: 2px solid #67e8f9; outline-offset: 5px; border-radius: 12px; }
+    .srv-kit-intro { margin-top: 44px; padding: clamp(22px, 4vw, 38px); border: 1px solid rgba(0,168,212,.35); border-radius: 16px; background: rgba(13,43,94,.45); color: #fff; position: relative; z-index: 1; scroll-margin-top: 120px; }
+    .srv-kit-intro h3 { font-family: "Zen Old Mincho", serif; font-size: clamp(20px, 2.5vw, 30px); margin: 8px 0 12px; }
+    .srv-kit-intro p { color: #e2e8f0; font-size: 14px; line-height: 1.9; margin-bottom: 18px; }
     /* レスポンシブ */
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
       .srv-circles { grid-template-columns: 1fr 1fr; gap: 20px; }
       .srv-circle-ring {
-        width: clamp(160px, 40vw, 240px);
-        height: clamp(160px, 40vw, 240px);
+        width: min(100%, 280px);
+        height: auto;
       }
       .srv-bottom { grid-template-columns: 1fr; gap: 36px; }
       .srv-desc-block { padding-right: 0; }
-      .srv-circles .srv-circle-card:last-child { grid-column: span 2; }
     }
     @media (max-width: 600px) {
       .srv-circles { grid-template-columns: 1fr; gap: 24px; }
-      .srv-circles .srv-circle-card:last-child { grid-column: span 1; }
-      .srv-circle-ring { width: min(280px, 80vw); height: min(280px, 80vw); }
+      .srv-circle-ring { width: min(100%, 280px); height: auto; }
       .srv-big-num { font-size: clamp(80px, 24vw, 130px); }
       .srv-thumbs { grid-template-columns: 1fr 1fr; gap: 10px; }
       .srv-thumb-wide { grid-column: span 2; aspect-ratio: 16/6; }
@@ -5441,7 +5455,20 @@
       0%,100% { transform: translateY(0) scale(1); }
       50%      { transform: translateY(-22px) scale(1.07); }
     }
-  </style>
+  
+/* WEB-09: responsive and accessibility refinements */
+#services .srv-circles{align-items:start}
+#services .srv-circle-card{min-width:0}
+#services .srv-circle-ring{max-width:100%;box-sizing:border-box}
+#services .srv-circle-content{padding:12px}
+#services .srv-circle-desc{line-height:1.6}
+#services .srv-circle-badge{max-width:100%;font-size:10px;letter-spacing:0;white-space:normal;text-align:center}
+#services .srv-circle-card:hover .srv-circle-overlay,#services .srv-circle-card:focus .srv-circle-overlay{opacity:.9}
+@media(min-width:901px) and (max-width:1250px){#services .srv-circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
+@media(max-width:600px){#services .srv-circles{grid-template-columns:1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){.fade-up{opacity:1!important;transform:none!important;transition:none!important}.hero-catch-title{animation:none!important;opacity:1!important}.srv-circle-card *{transition:none!important}}
+</style>
+<noscript><style>.fade-up,.hero-catch-title{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 </head>
 <body>
 
@@ -5473,7 +5500,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">ホーム</a></li>
       <li><a href="services.html">サービス</a></li>
-      <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">販売</a></li>
+      <li><a href="medical-supplies.html">資材販売</a></li>
       <li><a href="achievements.html">実績</a></li>
       <li><a href="pricing.html">料金表</a></li>
       <li><a href="vehicles.html">車輌情報</a></li>
@@ -5492,7 +5519,7 @@
         </div>
       </a>
       <!-- 見積依頼 CTAボタン -->
-      <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" class="nav-estimate-btn" target="_blank">
+      <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" target="_blank" rel="noopener" class="nav-estimate-btn">
         <i class="fa fa-file-alt"></i>
         見積依頼
         <span class="btn-arrow"><i class="fa fa-arrow-right"></i></span>
@@ -5539,8 +5566,8 @@
       <a href="services.html" class="mobile-link" onclick="closeMobileNav()">
         <i class="fa fa-briefcase-medical" style="color:var(--blue);font-size:11px;"></i>サービス
       </a>
-      <a href="https://medialphaplus.co.jp/" class="mobile-link" target="_blank" rel="noopener">
-        <i class="fa fa-shopping-cart" style="color:var(--blue);font-size:11px;"></i>販売
+      <a href="medical-supplies.html" class="mobile-link" onclick="closeMobileNav()">
+        <i class="fa fa-shopping-cart" style="color:var(--blue);font-size:11px;"></i>医療資材販売
       </a>
       <a href="achievements.html" class="mobile-link" onclick="closeMobileNav()">
         <i class="fa fa-chart-bar" style="color:var(--blue);font-size:11px;"></i>実績
@@ -5556,7 +5583,7 @@
       </a>
 
       <!-- 見積依頼 CTAボタン -->
-      <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" class="mobile-estimate" target="_blank" onclick="closeMobileNav()">
+      <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" target="_blank" rel="noopener" class="mobile-estimate" onclick="closeMobileNav()">
         <i class="fa fa-file-alt"></i>今すぐ相談する
         <i class="fa fa-arrow-right" style="font-size:10px;margin-left:4px;"></i>
       </a>
@@ -5632,10 +5659,10 @@
           <span class="dot"></span>
           Medical Transport Professional
         </div>
-        <div class="hero-catch-title">
+        <h1 class="hero-catch-title">
           命を運ぶ。<br>
           <span class="line2">未来を創る。</span>
-        </div>
+        </h1>
         <div class="hero-catch-bar"></div>
       </div>
 
@@ -6121,8 +6148,8 @@
       <!-- ── 大見出し ── -->
       <div class="srv-header fade-up">
         <div class="srv-eyebrow">Our Business</div>
-        <div class="srv-title-row">
-          <span class="srv-big-num">3</span>
+        <div class="srv-title-row" role="heading" aria-level="2">
+          <span class="srv-big-num">4</span>
           <div class="srv-title-block">
             <div class="srv-title-jp">つの事業</div>
             <div class="srv-title-en">OUR BUSINESS FIELDS</div>
@@ -6131,84 +6158,86 @@
         </div>
       </div>
 
-      <!-- ── 3枚の丸フォトカード ── -->
+      <!-- ── 4枚の丸フォトカード ── -->
       <div class="srv-circles">
 
-        <!-- カード1：医療輸送 -->
         <a href="services.html#hero" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：医療・検体輸送イメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/iryouyusou.jpg"
-                alt="医療輸送"
-              >
+              <img class="srv-circle-photo" src="images/iryouyusou.jpg" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
                 <div class="srv-circle-num">01 &nbsp;/&nbsp; Medical Transport</div>
-                <div class="srv-circle-title">医療輸送</div>
+                <div class="srv-circle-title">医療専門輸送</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">検体輸送×照合付帯業務まで一<br>括対応。ただ運ぶだけでなく、医<br>療現場の業務ごと担う<br>輸送サービス</div>
-                <div class="srv-circle-badge"><i class="fa fa-car" style="font-size:9px;"></i> 検体輸送・照合業務</div>
+                <div class="srv-circle-desc">検体・治験輸送、定期集配から温度管理・照合業務まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-car" aria-hidden="true"></i> 医療・検体輸送</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
             <span class="srv-circle-cat">Medical Logistics</span>
-            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right"></i></span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
-        <!-- カード2：衛生消耗品販売 -->
-        <a href="https://medialphaplus.co.jp/" target="_blank" class="srv-circle-card fade-up">
+        <a href="kit-assembly.html" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：医療用品・消耗品イメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/nyoukensakit2.png"
-                alt="衛生消耗品販売"
-              >
+              <img class="srv-circle-photo" src="images/nyoukensakit2.png" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
-                <div class="srv-circle-num">02 &nbsp;/&nbsp; Hygiene Products</div>
-                <div class="srv-circle-title">衛生消耗品販売</div>
+                <div class="srv-circle-num">02 &nbsp;/&nbsp; Kit Assembly</div>
+                <div class="srv-circle-title">検査キット<br>作成代行</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">尿検査キット × 制作までワンストップ。仕入れ・制作・納品までまとめて対応し、コストと手間を削減</div>
-                <div class="srv-circle-badge"><i class="fa fa-box" style="font-size:9px;"></i> 尿検査キット・消耗品</div>
+                <div class="srv-circle-desc">資材調達からセット組み、検品・梱包・納品まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-box-open" aria-hidden="true"></i> 採尿・遺伝子検査キット</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
-            <span class="srv-circle-cat">Online Shop</span>
-            <span class="srv-circle-link">オンラインショップへ <i class="fa fa-external-link-alt"></i></span>
+            <span class="srv-circle-cat">Kit Assembly</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
-        <!-- カード3：輸送支援・コンサル -->
-        <a href="services.html#hero" class="srv-circle-card fade-up">
+        <a href="medical-supplies.html" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：物流・コンサルイメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/support.jpg"
-                alt="輸送支援・コンサル"
-              >
+              <img class="srv-circle-photo" src="images/urine-kit.jpg" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
-                <div class="srv-circle-num">03 &nbsp;/&nbsp; Logistics Support</div>
-                <div class="srv-circle-title">輸送支援</div>
+                <div class="srv-circle-num">03 &nbsp;/&nbsp; Medical Supply</div>
+                <div class="srv-circle-title">医療資材・<br>消耗品販売</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">物流を"ゼロから設計"する実務支援。コース設計・運用構築・改善まで一括サポート</div>
-                <div class="srv-circle-badge"><i class="fa fa-chart-line" style="font-size:9px;"></i> 物流設計・運用構築</div>
+                <div class="srv-circle-desc">検査資材・衛生用品など、法人の調達をサポート。</div>
+                <div class="srv-circle-badge"><i class="fa fa-box" aria-hidden="true"></i> 検査・衛生関連資材</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
-            <span class="srv-circle-cat">Consulting</span>
-            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right"></i></span>
+            <span class="srv-circle-cat">Medical Supply</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+
+        <a href="services.html#flow" class="srv-circle-card fade-up">
+          <div class="srv-circle-ring">
+            <div class="srv-circle-inner">
+              <img class="srv-circle-photo" src="images/support.jpg" alt="" loading="lazy">
+              <div class="srv-circle-overlay"></div>
+              <div class="srv-circle-content">
+                <div class="srv-circle-num">04 &nbsp;/&nbsp; Logistics Support</div>
+                <div class="srv-circle-title">医療物流支援</div>
+                <div class="srv-circle-divider"></div>
+                <div class="srv-circle-desc">コース設計・部分委託から運用構築・改善まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-chart-line" aria-hidden="true"></i> 物流設計・運用構築</div>
+              </div>
+            </div>
+          </div>
+          <div class="srv-circle-foot">
+            <span class="srv-circle-cat">Logistics Solutions</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
@@ -6223,16 +6252,16 @@
           <h3 class="srv-desc-headline">
             MEDI ALPHA PLUSは、<br>
             <strong>検査会社・医療機関・SMO・CRO・研究機関・医療SPD・物流サービス向けに</strong><br>
-            医療輸送を総合的に担います。
+            医療物流と検査業務を総合的に支えます。
           </h3>
           <p class="srv-desc-body">
-            「医療輸送」「衛生消耗品」「輸送支援」の3事業を軸に、検体輸送・治験輸送・照合業務など専門対応から、物流コース設計まで一括して担える体制を整えています。
+            「医療専門輸送」「検査キット作成代行」「医療資材・消耗品販売」「医療物流支援」の4事業を軸に、資材の調達・キット作成・納品から検体回収、物流コース設計まで、現場の課題に合わせた一体的なご提案を行います。
           </p>
           <p class="srv-desc-body">
             全スタッフにスーツ着用・接遇教育を徹底。清潔感と正確性が求められる医療現場においても、安心して任せられる品質と当日対応力を実現しています。
           </p>
           <p class="srv-desc-body srv-desc-closing">
-            医療物流・検体輸送に関することは、すべてお任せください。
+            輸送だけでなく、検査キット作成や資材調達についても、お気軽にご相談ください。
           </p>
 
           <a href="#contact" class="srv-desc-cta">
@@ -6241,23 +6270,33 @@
           </a>
         </div>
 
-        <!-- 右：サムネイルグリッド -->
+        <!-- 右：4事業サムネイル -->
         <div class="srv-thumbs fade-up">
           <a href="services.html#hero" class="srv-thumb">
-            <img src="images/about-medical.jpg" alt="医療輸送">
-            <div class="srv-thumb-label">医療輸送 <i class="fa fa-arrow-right" style="font-size:9px;margin-left:4px;"></i></div>
+            <img src="images/about-medical.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療専門輸送 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
-          <a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener" class="srv-thumb">
-            <img src="images/nyoukensakit2.png" alt="衛生消耗品">
-            <div class="srv-thumb-label">衛生消耗品 <i class="fa fa-external-link-alt" style="font-size:9px;margin-left:4px;"></i></div>
+          <a href="kit-assembly.html" class="srv-thumb">
+            <img src="images/nyoukensakit2.png" alt="" loading="lazy">
+            <div class="srv-thumb-label">検査キット作成代行 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
-          <a href="services.html#hero" class="srv-thumb srv-thumb-wide">
-            <img src="images/yusousien.jpg" alt="輸送支援">
-            <div class="srv-thumb-label">輸送支援・コンサルティング <i class="fa fa-arrow-right" style="font-size:9px;margin-left:4px;"></i></div>
+          <a href="medical-supplies.html" class="srv-thumb">
+            <img src="images/urine-kit.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療資材・消耗品販売 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+          </a>
+          <a href="services.html#flow" class="srv-thumb">
+            <img src="images/yusousien.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療物流支援 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
         </div>
 
       </div><!-- /srv-bottom -->
+      <div id="kit-assembly" class="srv-kit-intro">
+        <div class="srv-desc-label">Kit Assembly Service</div>
+        <h3>検査キットの作成・資材調達もお任せください。</h3>
+        <p>採尿キットや遺伝子検査キットなど、仕様に合わせた資材の調達、セット組み、封入、ラベル貼付、数量確認、梱包・納品についてご相談いただけます。数量・仕様・納品先に応じてお見積りいたします。</p>
+        <a class="srv-desc-cta" href="kit-assembly.html"><i class="fa fa-box-open" aria-hidden="true"></i>検査キット作成代行を詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
     </div>
   </section>
 
@@ -7258,6 +7297,9 @@
             <span class="btn-icon-wrap"><i class="fa fa-file-invoice"></i></span>
             法人見積を依頼する
           </a>
+          <a href="medical-supplies.html" class="sp-btn-secondary">
+            法人向け資材調達・商品カテゴリー
+          </a>
           <!-- 副CTA：商品詳細（ガラス風） -->
           <a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener" class="sp-btn-secondary">
             商品詳細・オンラインショップ
@@ -7295,7 +7337,7 @@
       <div class="contact-main-cta-wrap fade-up">
         <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" target="_blank" rel="noopener" class="contact-main-cta-btn">
           <i class="fa fa-file-text-o"></i>
-          最短当日対応｜無料見積はこちら
+          無料見積依頼フォームはこちら
         </a>
         <div class="contact-cta-badge">
           <span style="white-space:nowrap;"><i class="fa fa-check-circle"></i>&nbsp;平日 10:00〜17:00受付</span>
@@ -7442,7 +7484,10 @@
             <li><a href="services.html#compare">医療・臨床検体輸送</a></li>
             <li><a href="services.html#compare">時間制チャーター</a></li>
             <li><a href="pricing.html">料金表</a></li>
-            <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">衛生消耗品販売</a></li>
+            <li><a href="kit-assembly.html">検査キット作成代行</a></li>
+            <li><a href="medical-supplies.html">医療資材・消耗品販売</a></li>
+            <li><a href="services.html#flow">医療物流支援</a></li>
+            <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">オンラインショップ</a></li>
           </ul>
         </div>
 
@@ -7451,6 +7496,7 @@
           <h5>Contact</h5>
           <ul>
             <li><a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" target="_blank" rel="noopener">無料見積・ご依頼フォーム</a></li>
+            <li><a href="form.html#consultation">サービス別メール相談</a></li>
             <li><a href="mailto:info@medialphaplus.com">メールで相談</a></li>
             <li><a href="tel:0120843297">電話で相談</a></li>
             <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">オンラインショップ</a></li>
@@ -7571,13 +7617,22 @@
         P: 'VFSIqBUmNJA'   // hero-p (衛生)
       };
       let ytM, ytA, ytP, ytReady = { M: false, A: false, P: false };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function syncVideo(key, state) {
+        const idx = ['M','A','P'].indexOf(key), layer = VIDEO_LAYERS[idx]?.layer;
+        if (!layer) return;
+        const playing = state === 1 && current === idx && !reducedMotion && !isMobile;
+        layer.classList.toggle('active', playing);
+        layer.style.opacity = playing ? '1' : '0';
+      }
 
       // YouTube IFrame API はheadで読み込み済み
 
       // API 読み込み完了コールバック
       window.onYouTubeIframeAPIReady = function() {
+        if (isMobile || reducedMotion) return;
         const playerVars = {
-          autoplay: 1, mute: 1, loop: 1, controls: 0,
+          autoplay: 0, mute: 1, loop: 1, controls: 0,
           showinfo: 0, rel: 0, modestbranding: 1,
           iv_load_policy: 3, disablekb: 1, fs: 0,
           vq: 'hd1080'  // 画質を1080pに強制指定
@@ -7585,17 +7640,17 @@
         ytM = new YT.Player('ytPlayerM', {
           videoId: YT_IDS.M,
           playerVars: { ...playerVars, playlist: YT_IDS.M },
-          events: { onReady: e => { e.target.playVideo(); ytReady.M = true; } }
+          events: { onReady: e => { ytReady.M = true; if (current === 0) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('M', e.data), onError: () => syncVideo('M', -1) }
         });
         ytA = new YT.Player('ytPlayerA', {
           videoId: YT_IDS.A,
           playerVars: { ...playerVars, playlist: YT_IDS.A, start: 0 },
-          events: { onReady: e => { ytReady.A = true; } }
+          events: { onReady: e => { ytReady.A = true; if (current === 1) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('A', e.data), onError: () => syncVideo('A', -1) }
         });
         ytP = new YT.Player('ytPlayerP', {
           videoId: YT_IDS.P,
           playerVars: { ...playerVars, playlist: YT_IDS.P, start: 1 },
-          events: { onReady: e => { ytReady.P = true; } }
+          events: { onReady: e => { ytReady.P = true; if (current === 2) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('P', e.data), onError: () => syncVideo('P', -1) }
         });
       };
 
@@ -7639,70 +7694,33 @@
         }, STEP_MS);
       }
 
-      // 背景を静止画に切り替える共通関数
+      // Keep a verified existing still image behind video at all times.
       function showFallbackBg(idx) {
-        hideAllVideoLayers();
-        ['M','A','P'].forEach(key => {
-          const p = getYTPlayer(key);
-          if (p && p.pauseVideo) { try { p.pauseVideo(); } catch(e) {} }
-        });
         if (bg) {
-          bg.style.opacity = '0';
-          setTimeout(() => {
-            bg.style.backgroundImage = `url('${FALLBACK_IMAGES[idx]}')`;
-            bg.style.opacity = '1';
-          }, 200);
+          bg.style.backgroundImage = `url('${FALLBACK_IMAGES[idx]}')`;
+          bg.style.opacity = '1';
         }
+        VIDEO_LAYERS.forEach(({layer,ytKey}) => {
+          if (!layer) return;
+          layer.style.opacity = '0';
+          layer.classList.remove('active');
+          const p = getYTPlayer(ytKey);
+          if (p && ytKey !== VIDEO_LAYERS[idx]?.ytKey) { try { p.pauseVideo(); } catch(e) {} }
+        });
       }
-
+      function requestVideo(idx) {
+        if (isMobile || reducedMotion) return;
+        const vl = VIDEO_LAYERS[idx];
+        if (!vl?.ytKey || !ytReady[vl.ytKey]) return;
+        const p = getYTPlayer(vl.ytKey);
+        if (p) { try { p.mute(); p.playVideo(); syncVideo(vl.ytKey,p.getPlayerState()); } catch(e) {} }
+      }
       function goTo(idx) {
-        // 旧フレーム非表示
         frames[current].classList.remove('active');
         dots[current].classList.remove('active');
-
         current = (idx + frames.length) % frames.length;
-
-        const vl = VIDEO_LAYERS[current];
-
-        if (vl && vl.layer && vl.ytKey) {
-          // ── PC：YouTubeフレーム（M or A or P）──
-          [bgVideoM, bgVideoA, bgVideoP].forEach(l => {
-            if (l && l !== vl.layer) {
-              l.style.opacity = '0';
-              setTimeout(() => {
-                l.classList.remove('active');
-                // 他プレイヤーは一時停止
-                const key = l === bgVideoM ? 'M' : l === bgVideoA ? 'A' : 'P';
-                const p = getYTPlayer(key);
-                if (p && p.pauseVideo) p.pauseVideo();
-              }, 600);
-            }
-          });
-          // 対象プレイヤーを再生
-          const ytPlayer = getYTPlayer(vl.ytKey);
-          if (ytPlayer && ytPlayer.playVideo) {
-            try { ytPlayer.playVideo(); } catch(e) {}
-            vl.layer.classList.add('active');
-            setTimeout(() => { vl.layer.style.opacity = '1'; }, 50);
-            if (bg) bg.style.opacity = '0';
-          } else {
-            // プレイヤー未準備の場合は背景を非表示のまま待機（静止画は表示しない）
-            if (bg) bg.style.opacity = '0';
-            hideAllVideoLayers();
-            // 500ms後に再試行
-            setTimeout(() => {
-              const ytPlayerRetry = getYTPlayer(vl.ytKey);
-              if (ytPlayerRetry && ytPlayerRetry.playVideo) {
-                try { ytPlayerRetry.playVideo(); } catch(e) {}
-                vl.layer.classList.add('active');
-                setTimeout(() => { vl.layer.style.opacity = '1'; }, 50);
-              }
-            }, 500);
-          }
-        } else {
-          // ── モバイル or 写真フレーム → 静止画を表示 ──
-          showFallbackBg(current);
-        }
+        showFallbackBg(current);
+        requestVideo(current);
 
         // 最終フレーム時はキャッチコピーを非表示
         const heroWrapper = document.querySelector('.hero-wrapper');
@@ -7741,12 +7759,9 @@
         });
       });
 
-      // ── 初期化 ── PC・モバイル共通でYouTube動画を表示
-      if (bgVideoM) {
-        bgVideoM.classList.add('active');
-        bgVideoM.style.opacity = '1';
-      }
-      if (bg) bg.style.opacity = '0';
+      // Initial still remains visible until video playback is confirmed.
+      showFallbackBg(0);
+      requestVideo(0);
       startProg();
       timer = setTimeout(() => goTo(current + 1), DURATIONS[current]);
 
