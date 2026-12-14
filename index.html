@@ -5455,7 +5455,20 @@
       0%,100% { transform: translateY(0) scale(1); }
       50%      { transform: translateY(-22px) scale(1.07); }
     }
-  </style>
+  
+/* WEB-09: responsive and accessibility refinements */
+#services .srv-circles{align-items:start}
+#services .srv-circle-card{min-width:0}
+#services .srv-circle-ring{max-width:100%;box-sizing:border-box}
+#services .srv-circle-content{padding:12px}
+#services .srv-circle-desc{line-height:1.6}
+#services .srv-circle-badge{max-width:100%;font-size:10px;letter-spacing:0;white-space:normal;text-align:center}
+#services .srv-circle-card:hover .srv-circle-overlay,#services .srv-circle-card:focus .srv-circle-overlay{opacity:.9}
+@media(min-width:901px) and (max-width:1250px){#services .srv-circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
+@media(max-width:600px){#services .srv-circles{grid-template-columns:1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){.fade-up{opacity:1!important;transform:none!important;transition:none!important}.hero-catch-title{animation:none!important;opacity:1!important}.srv-circle-card *{transition:none!important}}
+</style>
+<noscript><style>.fade-up,.hero-catch-title{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 </head>
 <body>
 
@@ -5646,7 +5659,7 @@
           <span class="dot"></span>
           Medical Transport Professional
         </div>
-        <h1 class="hero-catch-title" aria-label="医療専門輸送・検査キット作成代行・医療資材調達のMEDI ALPHA PLUS。命を運ぶ。未来を創る。">
+        <h1 class="hero-catch-title">
           命を運ぶ。<br>
           <span class="line2">未来を創る。</span>
         </h1>
