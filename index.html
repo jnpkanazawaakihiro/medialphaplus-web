@@ -1729,7 +1729,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       SERVICES — 3つの事業（高級感リニューアル）
+       SERVICES — 4つの事業（高級感リニューアル）
     ═══════════════════════════════════════════ */
     #services {
       background: #0a1628;
@@ -1764,7 +1764,7 @@
       z-index: 0;
     }
 
-    /* ── 大見出し（"3"＋つの事業） ── */
+    /* ── 大見出し（"4"＋つの事業） ── */
     .srv-header {
       text-align: center;
       margin-bottom: 72px;
@@ -1839,11 +1839,11 @@
       margin-top: 12px;
     }
 
-    /* ── 3枚の丸フォトカード ── */
+    /* ── 4枚の丸フォトカード ── */
     .srv-circles {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 3vw, 48px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 28px);
       margin-bottom: 80px;
       position: relative;
       z-index: 1;
@@ -1862,8 +1862,9 @@
 
     /* ── 丸写真リング本体 ── */
     .srv-circle-ring {
-      width: clamp(220px, 24vw, 320px);
-      height: clamp(220px, 24vw, 320px);
+      width: min(100%, 280px);
+      height: auto;
+      aspect-ratio: 1;
       border-radius: 50%;
       position: relative;
       overflow: hidden;
@@ -1929,7 +1930,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px;
+      padding: 20px 14px;
       z-index: 2;
       transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
     }
@@ -1946,7 +1947,7 @@
     }
     .srv-circle-title {
       font-family: 'Zen Old Mincho', serif;
-      font-size: clamp(18px, 2vw, 25px);
+      font-size: clamp(17px, 1.7vw, 24px);
       font-weight: 900;
       color: #fff;
       letter-spacing: 0.06em;
@@ -2271,21 +2272,23 @@
       aspect-ratio: 16/7;
     }
 
+    .srv-circle-card:focus-visible, .srv-thumb:focus-visible { outline: 2px solid #67e8f9; outline-offset: 5px; border-radius: 12px; }
+    .srv-kit-intro { margin-top: 44px; padding: clamp(22px, 4vw, 38px); border: 1px solid rgba(0,168,212,.35); border-radius: 16px; background: rgba(13,43,94,.45); color: #fff; position: relative; z-index: 1; scroll-margin-top: 120px; }
+    .srv-kit-intro h3 { font-family: "Zen Old Mincho", serif; font-size: clamp(20px, 2.5vw, 30px); margin: 8px 0 12px; }
+    .srv-kit-intro p { color: #e2e8f0; font-size: 14px; line-height: 1.9; margin-bottom: 18px; }
     /* レスポンシブ */
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
       .srv-circles { grid-template-columns: 1fr 1fr; gap: 20px; }
       .srv-circle-ring {
-        width: clamp(160px, 40vw, 240px);
-        height: clamp(160px, 40vw, 240px);
+        width: min(100%, 280px);
+        height: auto;
       }
       .srv-bottom { grid-template-columns: 1fr; gap: 36px; }
       .srv-desc-block { padding-right: 0; }
-      .srv-circles .srv-circle-card:last-child { grid-column: span 2; }
     }
     @media (max-width: 600px) {
       .srv-circles { grid-template-columns: 1fr; gap: 24px; }
-      .srv-circles .srv-circle-card:last-child { grid-column: span 1; }
-      .srv-circle-ring { width: min(280px, 80vw); height: min(280px, 80vw); }
+      .srv-circle-ring { width: min(100%, 280px); height: auto; }
       .srv-big-num { font-size: clamp(80px, 24vw, 130px); }
       .srv-thumbs { grid-template-columns: 1fr 1fr; gap: 10px; }
       .srv-thumb-wide { grid-column: span 2; aspect-ratio: 16/6; }
@@ -5473,7 +5476,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">ホーム</a></li>
       <li><a href="services.html">サービス</a></li>
-      <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">販売</a></li>
+      <li><a href="#shop">資材販売</a></li>
       <li><a href="achievements.html">実績</a></li>
       <li><a href="pricing.html">料金表</a></li>
       <li><a href="vehicles.html">車輌情報</a></li>
@@ -5539,8 +5542,8 @@
       <a href="services.html" class="mobile-link" onclick="closeMobileNav()">
         <i class="fa fa-briefcase-medical" style="color:var(--blue);font-size:11px;"></i>サービス
       </a>
-      <a href="https://medialphaplus.co.jp/" class="mobile-link" target="_blank" rel="noopener">
-        <i class="fa fa-shopping-cart" style="color:var(--blue);font-size:11px;"></i>販売
+      <a href="#shop" class="mobile-link" onclick="closeMobileNav()">
+        <i class="fa fa-shopping-cart" style="color:var(--blue);font-size:11px;"></i>医療資材販売
       </a>
       <a href="achievements.html" class="mobile-link" onclick="closeMobileNav()">
         <i class="fa fa-chart-bar" style="color:var(--blue);font-size:11px;"></i>実績
@@ -6122,7 +6125,7 @@
       <div class="srv-header fade-up">
         <div class="srv-eyebrow">Our Business</div>
         <div class="srv-title-row">
-          <span class="srv-big-num">3</span>
+          <span class="srv-big-num">4</span>
           <div class="srv-title-block">
             <div class="srv-title-jp">つの事業</div>
             <div class="srv-title-en">OUR BUSINESS FIELDS</div>
@@ -6131,84 +6134,86 @@
         </div>
       </div>
 
-      <!-- ── 3枚の丸フォトカード ── -->
+      <!-- ── 4枚の丸フォトカード ── -->
       <div class="srv-circles">
 
-        <!-- カード1：医療輸送 -->
         <a href="services.html#hero" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：医療・検体輸送イメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/iryouyusou.jpg"
-                alt="医療輸送"
-              >
+              <img class="srv-circle-photo" src="images/iryouyusou.jpg" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
                 <div class="srv-circle-num">01 &nbsp;/&nbsp; Medical Transport</div>
-                <div class="srv-circle-title">医療輸送</div>
+                <div class="srv-circle-title">医療専門輸送</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">検体輸送×照合付帯業務まで一<br>括対応。ただ運ぶだけでなく、医<br>療現場の業務ごと担う<br>輸送サービス</div>
-                <div class="srv-circle-badge"><i class="fa fa-car" style="font-size:9px;"></i> 検体輸送・照合業務</div>
+                <div class="srv-circle-desc">検体・治験輸送、定期集配から温度管理・照合業務まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-car" aria-hidden="true"></i> 医療・検体輸送</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
             <span class="srv-circle-cat">Medical Logistics</span>
-            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right"></i></span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
-        <!-- カード2：衛生消耗品販売 -->
-        <a href="https://medialphaplus.co.jp/" target="_blank" class="srv-circle-card fade-up">
+        <a href="#kit-assembly" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：医療用品・消耗品イメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/nyoukensakit2.png"
-                alt="衛生消耗品販売"
-              >
+              <img class="srv-circle-photo" src="images/nyoukensakit2.png" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
-                <div class="srv-circle-num">02 &nbsp;/&nbsp; Hygiene Products</div>
-                <div class="srv-circle-title">衛生消耗品販売</div>
+                <div class="srv-circle-num">02 &nbsp;/&nbsp; Kit Assembly</div>
+                <div class="srv-circle-title">検査キット<br>作成代行</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">尿検査キット × 制作までワンストップ。仕入れ・制作・納品までまとめて対応し、コストと手間を削減</div>
-                <div class="srv-circle-badge"><i class="fa fa-box" style="font-size:9px;"></i> 尿検査キット・消耗品</div>
+                <div class="srv-circle-desc">資材調達からセット組み、検品・梱包・納品まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-box-open" aria-hidden="true"></i> 採尿・遺伝子検査キット</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
-            <span class="srv-circle-cat">Online Shop</span>
-            <span class="srv-circle-link">オンラインショップへ <i class="fa fa-external-link-alt"></i></span>
+            <span class="srv-circle-cat">Kit Assembly</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
-        <!-- カード3：輸送支援・コンサル -->
-        <a href="services.html#hero" class="srv-circle-card fade-up">
+        <a href="#shop" class="srv-circle-card fade-up">
           <div class="srv-circle-ring">
             <div class="srv-circle-inner">
-              <!-- 写真：物流・コンサルイメージ -->
-              <img
-                class="srv-circle-photo"
-                src="images/support.jpg"
-                alt="輸送支援・コンサル"
-              >
+              <img class="srv-circle-photo" src="images/urine-kit.jpg" alt="" loading="lazy">
               <div class="srv-circle-overlay"></div>
               <div class="srv-circle-content">
-                <div class="srv-circle-num">03 &nbsp;/&nbsp; Logistics Support</div>
-                <div class="srv-circle-title">輸送支援</div>
+                <div class="srv-circle-num">03 &nbsp;/&nbsp; Medical Supply</div>
+                <div class="srv-circle-title">医療資材・<br>消耗品販売</div>
                 <div class="srv-circle-divider"></div>
-                <div class="srv-circle-desc">物流を"ゼロから設計"する実務支援。コース設計・運用構築・改善まで一括サポート</div>
-                <div class="srv-circle-badge"><i class="fa fa-chart-line" style="font-size:9px;"></i> 物流設計・運用構築</div>
+                <div class="srv-circle-desc">検査資材・衛生用品など、法人の調達をサポート。</div>
+                <div class="srv-circle-badge"><i class="fa fa-box" aria-hidden="true"></i> 検査・衛生関連資材</div>
               </div>
             </div>
           </div>
           <div class="srv-circle-foot">
-            <span class="srv-circle-cat">Consulting</span>
-            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right"></i></span>
+            <span class="srv-circle-cat">Medical Supply</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+
+        <a href="services.html#flow" class="srv-circle-card fade-up">
+          <div class="srv-circle-ring">
+            <div class="srv-circle-inner">
+              <img class="srv-circle-photo" src="images/support.jpg" alt="" loading="lazy">
+              <div class="srv-circle-overlay"></div>
+              <div class="srv-circle-content">
+                <div class="srv-circle-num">04 &nbsp;/&nbsp; Logistics Support</div>
+                <div class="srv-circle-title">医療物流支援</div>
+                <div class="srv-circle-divider"></div>
+                <div class="srv-circle-desc">コース設計・部分委託から運用構築・改善まで。</div>
+                <div class="srv-circle-badge"><i class="fa fa-chart-line" aria-hidden="true"></i> 物流設計・運用構築</div>
+              </div>
+            </div>
+          </div>
+          <div class="srv-circle-foot">
+            <span class="srv-circle-cat">Logistics Solutions</span>
+            <span class="srv-circle-link">詳しく見る <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
 
@@ -6223,16 +6228,16 @@
           <h3 class="srv-desc-headline">
             MEDI ALPHA PLUSは、<br>
             <strong>検査会社・医療機関・SMO・CRO・研究機関・医療SPD・物流サービス向けに</strong><br>
-            医療輸送を総合的に担います。
+            医療物流と検査業務を総合的に支えます。
           </h3>
           <p class="srv-desc-body">
-            「医療輸送」「衛生消耗品」「輸送支援」の3事業を軸に、検体輸送・治験輸送・照合業務など専門対応から、物流コース設計まで一括して担える体制を整えています。
+            「医療専門輸送」「検査キット作成代行」「医療資材・消耗品販売」「医療物流支援」の4事業を軸に、資材の調達・キット作成・納品から検体回収、物流コース設計まで、現場の課題に合わせた一体的なご提案を行います。
           </p>
           <p class="srv-desc-body">
             全スタッフにスーツ着用・接遇教育を徹底。清潔感と正確性が求められる医療現場においても、安心して任せられる品質と当日対応力を実現しています。
           </p>
           <p class="srv-desc-body srv-desc-closing">
-            医療物流・検体輸送に関することは、すべてお任せください。
+            輸送だけでなく、検査キット作成や資材調達についても、お気軽にご相談ください。
           </p>
 
           <a href="#contact" class="srv-desc-cta">
@@ -6241,23 +6246,33 @@
           </a>
         </div>
 
-        <!-- 右：サムネイルグリッド -->
+        <!-- 右：4事業サムネイル -->
         <div class="srv-thumbs fade-up">
           <a href="services.html#hero" class="srv-thumb">
-            <img src="images/about-medical.jpg" alt="医療輸送">
-            <div class="srv-thumb-label">医療輸送 <i class="fa fa-arrow-right" style="font-size:9px;margin-left:4px;"></i></div>
+            <img src="images/about-medical.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療専門輸送 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
-          <a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener" class="srv-thumb">
-            <img src="images/nyoukensakit2.png" alt="衛生消耗品">
-            <div class="srv-thumb-label">衛生消耗品 <i class="fa fa-external-link-alt" style="font-size:9px;margin-left:4px;"></i></div>
+          <a href="#kit-assembly" class="srv-thumb">
+            <img src="images/nyoukensakit2.png" alt="" loading="lazy">
+            <div class="srv-thumb-label">検査キット作成代行 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
-          <a href="services.html#hero" class="srv-thumb srv-thumb-wide">
-            <img src="images/yusousien.jpg" alt="輸送支援">
-            <div class="srv-thumb-label">輸送支援・コンサルティング <i class="fa fa-arrow-right" style="font-size:9px;margin-left:4px;"></i></div>
+          <a href="#shop" class="srv-thumb">
+            <img src="images/urine-kit.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療資材・消耗品販売 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
+          </a>
+          <a href="services.html#flow" class="srv-thumb">
+            <img src="images/yusousien.jpg" alt="" loading="lazy">
+            <div class="srv-thumb-label">医療物流支援 <i class="fa fa-arrow-right" aria-hidden="true"></i></div>
           </a>
         </div>
 
       </div><!-- /srv-bottom -->
+      <div id="kit-assembly" class="srv-kit-intro">
+        <div class="srv-desc-label">Kit Assembly Service</div>
+        <h3>検査キットの作成・資材調達もお任せください。</h3>
+        <p>採尿キットや遺伝子検査キットなど、仕様に合わせた資材の調達、セット組み、封入、ラベル貼付、数量確認、梱包・納品についてご相談いただけます。数量・仕様・納品先に応じてお見積りいたします。</p>
+        <a class="srv-desc-cta" href="#contact"><i class="fa fa-comments" aria-hidden="true"></i>検査キット作成について相談する <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
     </div>
   </section>
 
@@ -7442,7 +7457,10 @@
             <li><a href="services.html#compare">医療・臨床検体輸送</a></li>
             <li><a href="services.html#compare">時間制チャーター</a></li>
             <li><a href="pricing.html">料金表</a></li>
-            <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">衛生消耗品販売</a></li>
+            <li><a href="#kit-assembly">検査キット作成代行</a></li>
+            <li><a href="#shop">医療資材・消耗品販売</a></li>
+            <li><a href="services.html#flow">医療物流支援</a></li>
+            <li><a href="https://medialphaplus.co.jp/" target="_blank" rel="noopener">オンラインショップ</a></li>
           </ul>
         </div>
 
