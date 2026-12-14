@@ -1470,7 +1470,12 @@
     @media (max-width: 960px) { .map-quality-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     @media (max-width: 600px) { .map-client-grid,.map-quality-grid { grid-template-columns: minmax(0,1fr); } .map-service-hero-actions .map-service-btn,.map-service-bottom .map-service-btn { width: 100%; } }
 
+
+/* WEB-09: responsive and accessibility refinements */
+.map-client-card a{min-height:44px;display:flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:reduce){.fade-up{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
+<noscript><style>.fade-up{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
