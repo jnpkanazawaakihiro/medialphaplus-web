@@ -7617,13 +7617,22 @@
         P: 'VFSIqBUmNJA'   // hero-p (衛生)
       };
       let ytM, ytA, ytP, ytReady = { M: false, A: false, P: false };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function syncVideo(key, state) {
+        const idx = ['M','A','P'].indexOf(key), layer = VIDEO_LAYERS[idx]?.layer;
+        if (!layer) return;
+        const playing = state === 1 && current === idx && !reducedMotion && !isMobile;
+        layer.classList.toggle('active', playing);
+        layer.style.opacity = playing ? '1' : '0';
+      }
 
       // YouTube IFrame API はheadで読み込み済み
 
       // API 読み込み完了コールバック
       window.onYouTubeIframeAPIReady = function() {
+        if (isMobile || reducedMotion) return;
         const playerVars = {
-          autoplay: 1, mute: 1, loop: 1, controls: 0,
+          autoplay: 0, mute: 1, loop: 1, controls: 0,
           showinfo: 0, rel: 0, modestbranding: 1,
           iv_load_policy: 3, disablekb: 1, fs: 0,
           vq: 'hd1080'  // 画質を1080pに強制指定
@@ -7631,17 +7640,17 @@
         ytM = new YT.Player('ytPlayerM', {
           videoId: YT_IDS.M,
           playerVars: { ...playerVars, playlist: YT_IDS.M },
-          events: { onReady: e => { e.target.playVideo(); ytReady.M = true; } }
+          events: { onReady: e => { ytReady.M = true; if (current === 0) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('M', e.data), onError: () => syncVideo('M', -1) }
         });
         ytA = new YT.Player('ytPlayerA', {
           videoId: YT_IDS.A,
           playerVars: { ...playerVars, playlist: YT_IDS.A, start: 0 },
-          events: { onReady: e => { ytReady.A = true; } }
+          events: { onReady: e => { ytReady.A = true; if (current === 1) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('A', e.data), onError: () => syncVideo('A', -1) }
         });
         ytP = new YT.Player('ytPlayerP', {
           videoId: YT_IDS.P,
           playerVars: { ...playerVars, playlist: YT_IDS.P, start: 1 },
-          events: { onReady: e => { ytReady.P = true; } }
+          events: { onReady: e => { ytReady.P = true; if (current === 2) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('P', e.data), onError: () => syncVideo('P', -1) }
         });
       };
 
@@ -7685,70 +7694,33 @@
         }, STEP_MS);
       }
 
-      // 背景を静止画に切り替える共通関数
+      // Keep a verified existing still image behind video at all times.
       function showFallbackBg(idx) {
-        hideAllVideoLayers();
-        ['M','A','P'].forEach(key => {
-          const p = getYTPlayer(key);
-          if (p && p.pauseVideo) { try { p.pauseVideo(); } catch(e) {} }
-        });
         if (bg) {
-          bg.style.opacity = '0';
-          setTimeout(() => {
-            bg.style.backgroundImage = `url('${FALLBACK_IMAGES[idx]}')`;
-            bg.style.opacity = '1';
-          }, 200);
+          bg.style.backgroundImage = `url('${FALLBACK_IMAGES[idx]}')`;
+          bg.style.opacity = '1';
         }
+        VIDEO_LAYERS.forEach(({layer,ytKey}) => {
+          if (!layer) return;
+          layer.style.opacity = '0';
+          layer.classList.remove('active');
+          const p = getYTPlayer(ytKey);
+          if (p && ytKey !== VIDEO_LAYERS[idx]?.ytKey) { try { p.pauseVideo(); } catch(e) {} }
+        });
       }
-
+      function requestVideo(idx) {
+        if (isMobile || reducedMotion) return;
+        const vl = VIDEO_LAYERS[idx];
+        if (!vl?.ytKey || !ytReady[vl.ytKey]) return;
+        const p = getYTPlayer(vl.ytKey);
+        if (p) { try { p.mute(); p.playVideo(); syncVideo(vl.ytKey,p.getPlayerState()); } catch(e) {} }
+      }
       function goTo(idx) {
-        // 旧フレーム非表示
         frames[current].classList.remove('active');
         dots[current].classList.remove('active');
-
         current = (idx + frames.length) % frames.length;
-
-        const vl = VIDEO_LAYERS[current];
-
-        if (vl && vl.layer && vl.ytKey) {
-          // ── PC：YouTubeフレーム（M or A or P）──
-          [bgVideoM, bgVideoA, bgVideoP].forEach(l => {
-            if (l && l !== vl.layer) {
-              l.style.opacity = '0';
-              setTimeout(() => {
-                l.classList.remove('active');
-                // 他プレイヤーは一時停止
-                const key = l === bgVideoM ? 'M' : l === bgVideoA ? 'A' : 'P';
-                const p = getYTPlayer(key);
-                if (p && p.pauseVideo) p.pauseVideo();
-              }, 600);
-            }
-          });
-          // 対象プレイヤーを再生
-          const ytPlayer = getYTPlayer(vl.ytKey);
-          if (ytPlayer && ytPlayer.playVideo) {
-            try { ytPlayer.playVideo(); } catch(e) {}
-            vl.layer.classList.add('active');
-            setTimeout(() => { vl.layer.style.opacity = '1'; }, 50);
-            if (bg) bg.style.opacity = '0';
-          } else {
-            // プレイヤー未準備の場合は背景を非表示のまま待機（静止画は表示しない）
-            if (bg) bg.style.opacity = '0';
-            hideAllVideoLayers();
-            // 500ms後に再試行
-            setTimeout(() => {
-              const ytPlayerRetry = getYTPlayer(vl.ytKey);
-              if (ytPlayerRetry && ytPlayerRetry.playVideo) {
-                try { ytPlayerRetry.playVideo(); } catch(e) {}
-                vl.layer.classList.add('active');
-                setTimeout(() => { vl.layer.style.opacity = '1'; }, 50);
-              }
-            }, 500);
-          }
-        } else {
-          // ── モバイル or 写真フレーム → 静止画を表示 ──
-          showFallbackBg(current);
-        }
+        showFallbackBg(current);
+        requestVideo(current);
 
         // 最終フレーム時はキャッチコピーを非表示
         const heroWrapper = document.querySelector('.hero-wrapper');
@@ -7787,12 +7759,9 @@
         });
       });
 
-      // ── 初期化 ── PC・モバイル共通でYouTube動画を表示
-      if (bgVideoM) {
-        bgVideoM.classList.add('active');
-        bgVideoM.style.opacity = '1';
-      }
-      if (bg) bg.style.opacity = '0';
+      // Initial still remains visible until video playback is confirmed.
+      showFallbackBg(0);
+      requestVideo(0);
       startProg();
       timer = setTimeout(() => goTo(current + 1), DURATIONS[current]);
 
