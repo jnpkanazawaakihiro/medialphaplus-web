@@ -758,23 +758,13 @@
     .info-table td small { font-size: 12px; color: var(--text-light); }
     .company-meeting-room {
       max-width: 960px;
-      margin: clamp(32px, 5vw, 64px) auto 0;
+      margin: 0 auto clamp(32px, 5vw, 64px);
       border: 1px solid var(--gold);
       border-radius: clamp(12px, 2vw, 20px);
       overflow: hidden;
-      background: linear-gradient(120deg, #0c172c, var(--navy));
       box-shadow: 0 18px 44px rgba(13, 43, 94, 0.16);
     }
     .company-meeting-room img { display: block; width: 100%; height: auto; }
-    .company-meeting-room figcaption {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px clamp(18px, 3vw, 28px);
-      border-top: 1px solid rgba(197, 168, 100, 0.48);
-      color: var(--white); font-size: 14px; letter-spacing: 0.14em;
-    }
-    .company-meeting-room figcaption::before {
-      content: ''; width: 24px; height: 1px; background: var(--gold);
-    }
     /* 右カラム：アクセスカード */
     .info-access {
       background: var(--off-white); border: 1px solid var(--gray-light);
@@ -1737,6 +1727,12 @@
       <div class="sec-divider"></div>
     </div>
 
+    <figure class="company-meeting-room" id="meeting-room">
+      <img src="images/map-meeting-room-welcome.webp" width="1448" height="1086"
+        alt="白いテレビスタンドのモニターにウェルカム画面を映したMEDI ALPHA PLUSの会議室"
+        loading="lazy" decoding="async">
+    </figure>
+
     <div class="info-layout fade-up">
       <!-- 基本情報テーブル -->
       <div>
@@ -1838,13 +1834,6 @@
         </div>
       </div>
     </div>
-
-    <figure class="company-meeting-room" id="meeting-room">
-      <img src="images/map-meeting-room-welcome.webp" width="1448" height="1086"
-        alt="白いテレビスタンドのモニターにウェルカム画面を映したMEDI ALPHA PLUSの会議室"
-        loading="lazy" decoding="async">
-      <figcaption>会議室</figcaption>
-    </figure>
   </div>
 </section>
 
