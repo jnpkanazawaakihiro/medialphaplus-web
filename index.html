@@ -817,10 +817,17 @@
     }
     .frame-m .hero-letter { align-self: flex-start; }
 
-    /* A：画面中央（左右中央ちょうど＝キャッチより左） */
+    /* A：ドライバーと車体ロゴが見える位置に文字を配置 */
     .frame-a {
       align-items: flex-start;
-      padding-left: calc(50% - clamp(70px, 11vw, 160px)); /* Aの文字幅の半分ずらして中央 */
+      padding-left: 5vw;
+    }
+    @media (min-width: 768px) {
+      .hero-bg-driver ~ .hero-catch-fixed {
+        left: 0;
+        right: 45%;
+        padding-left: 6vw;
+      }
     }
 
     /* P：右端に配置。キャッチは最終フレームのみ中央寄せになるため通常は右でも可 */
@@ -4796,6 +4803,8 @@
       .footer-top    { grid-template-columns: 1fr; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .shop-banner   { padding: 28px 20px; }
+      .hero-bg.hero-bg-driver { background-position: 64% top; }
+      .frame-a .hero-letter { font-size: clamp(44px, 16vw, 68px) !important; }
       .hero-progress { bottom: 105px; }
       .hero-indicators { bottom: 82px; }
       /* スマホ：キャッチを左寄せに戻して巨大文字サイズ縮小 */
@@ -5629,13 +5638,6 @@
         </div>
       </div>
 
-      <!-- 動画背景レイヤー：A (YouTube) -->
-      <div class="hero-bg-video" id="heroBgVideoA">
-        <div class="yt-cover-wrap">
-          <div id="ytPlayerA"></div>
-        </div>
-      </div>
-
       <!-- 動画背景レイヤー：P (YouTube) -->
       <div class="hero-bg-video" id="heroBgVideoP">
         <div class="yt-cover-wrap">
@@ -5672,7 +5674,7 @@
         <span class="hero-letter-sub">Medical</span>
       </div>
 
-      <!-- ── Frame 1: A（中央） ── -->
+      <!-- ── Frame 1: A（医療輸送ドライバー） ── -->
       <div class="hero-frame frame-a" id="hframe-1">
         <span class="hero-letter">A</span>
         <span class="hero-letter-sub">Alpha</span>
@@ -7590,36 +7592,26 @@
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
                     || window.matchMedia('(max-width: 767px)').matches;
 
-      // 各フレームの静止画フォールバック（モバイル or 動画再生不可時に使用）
+      // 各フレームの背景画像。Aと最終フレームは常に静止画。
       const FALLBACK_IMAGES = [
         'images/hero-m.jpg',    // Frame 0: M — 白いバン夜間走行
-        'images/hero-a.jpg',    // Frame 1: A — 臨床検査室
+        'images/hero-a-medical-driver.webp', // Frame 1: A — 医療輸送ドライバー
         'images/hero-p.jpg',    // Frame 2: P — 商談シーン（TERUMO展示会）
         'images/hero-map.jpg'   // Frame 3: MEDI ALPHA PLUS — チーム写真
       ];
 
-      // 背景画像（フレームごと。動画フレームは空文字）※PC時のみ使用
-      const BG_IMAGES = [
-        '',                   // Frame 0: M — YouTube動画で対応
-        '',                   // Frame 1: A — YouTube動画で対応
-        '',                   // Frame 2: P — YouTube動画で対応
-        'images/hero-map.jpg' // Frame 3: MEDI ALPHA PLUS — チーム写真（静止画）
-      ];
-
       const bgVideoM = document.getElementById('heroBgVideoM');
-      const bgVideoA = document.getElementById('heroBgVideoA');
       const bgVideoP = document.getElementById('heroBgVideoP');
 
       // ── YouTube IFrame API ──────────────────────────────────
       const YT_IDS = {
         M: 'FNysWnIkR-g',  // hero-m (医療)
-        A: '5oACx9UmoXg',  // hero-a (物流)
         P: 'VFSIqBUmNJA'   // hero-p (衛生)
       };
-      let ytM, ytA, ytP, ytReady = { M: false, A: false, P: false };
+      let ytM, ytP, ytReady = { M: false, P: false };
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function syncVideo(key, state) {
-        const idx = ['M','A','P'].indexOf(key), layer = VIDEO_LAYERS[idx]?.layer;
+        const idx = VIDEO_LAYERS.findIndex(({ytKey}) => ytKey === key), layer = VIDEO_LAYERS[idx]?.layer;
         if (!layer) return;
         const playing = state === 1 && current === idx && !reducedMotion && !isMobile;
         layer.classList.toggle('active', playing);
@@ -7642,11 +7634,6 @@
           playerVars: { ...playerVars, playlist: YT_IDS.M },
           events: { onReady: e => { ytReady.M = true; if (current === 0) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('M', e.data), onError: () => syncVideo('M', -1) }
         });
-        ytA = new YT.Player('ytPlayerA', {
-          videoId: YT_IDS.A,
-          playerVars: { ...playerVars, playlist: YT_IDS.A, start: 0 },
-          events: { onReady: e => { ytReady.A = true; if (current === 1) { try { e.target.mute(); e.target.playVideo(); } catch(err) {} } }, onStateChange: e => syncVideo('A', e.data), onError: () => syncVideo('A', -1) }
-        });
         ytP = new YT.Player('ytPlayerP', {
           videoId: YT_IDS.P,
           playerVars: { ...playerVars, playlist: YT_IDS.P, start: 1 },
@@ -7657,24 +7644,15 @@
       // 動画レイヤーのマップ（フレームインデックス → レイヤー・YTプレイヤーキー）
       const VIDEO_LAYERS = [
         { layer: bgVideoM, ytKey: 'M' },  // Frame 0: M
-        { layer: bgVideoA, ytKey: 'A' },  // Frame 1: A
+        { layer: null,     ytKey: null }, // Frame 1: A（写真）
         { layer: bgVideoP, ytKey: 'P' },  // Frame 2: P
         { layer: null,     ytKey: null }  // Frame 3: MEDI ALPHA PLUS（写真）
       ];
 
       // YTプレイヤーをキーから取得
       function getYTPlayer(key) {
-        return key === 'M' ? ytM : key === 'A' ? ytA : key === 'P' ? ytP : null;
+        return key === 'M' ? ytM : key === 'P' ? ytP : null;
       }
-
-      // 全動画レイヤーを非表示にする関数
-      function hideAllVideoLayers() {
-        [bgVideoM, bgVideoA, bgVideoP].forEach(l => {
-          if (l) { l.style.opacity = '0'; setTimeout(() => l.classList.remove('active'), 600); }
-        });
-      }
-
-      // モバイルでもYouTubeは軽いのでそのまま表示（非表示にしない）
 
       const frames   = Array.from(document.querySelectorAll('.hero-frame'));
       const dots     = Array.from(document.querySelectorAll('.hero-dot'));
@@ -7697,6 +7675,7 @@
       // Keep a verified existing still image behind video at all times.
       function showFallbackBg(idx) {
         if (bg) {
+          bg.classList.toggle('hero-bg-driver', idx === 1);
           bg.style.backgroundImage = `url('${FALLBACK_IMAGES[idx]}')`;
           bg.style.opacity = '1';
         }
