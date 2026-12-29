@@ -520,6 +520,16 @@
       color: rgba(255,255,255,0.3); font-size: 40px;
       flex-shrink: 0;
     }
+    .case-cover { position: relative; margin: 0; }
+    .case-cover--pack img { object-position: center 73%; }
+    .case-cover figcaption {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(5,14,32,0.82); color: #fff;
+      font-size: 10px; line-height: 1.5;
+    }
+    .case-dialog .case-cover-credit { color: var(--text-light); font-size: 11px; }
+    .case-cover-credit a { color: var(--blue); }
     .article-card-img img {
       width: 100%; height: 100%; object-fit: cover;
     }
@@ -1152,6 +1162,10 @@
 
     <div class="articles-grid" id="deliveryCases">
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--night">
+          <img src="images/case-night-road.webp" width="1100" height="734" alt="照明が灯る夜間の道路と橋" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">東海から関東への夜間輸送</h3>
@@ -1162,6 +1176,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">三重県の病院から中部の検査拠点へ</h3>
@@ -1172,6 +1190,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">医薬品卸の複数コースを集配</h3>
@@ -1182,6 +1204,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="cold">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">温度管理</span></div>
           <h3 class="article-card-title">凍結検体の搬送</h3>
@@ -1192,6 +1218,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
+        <figure class="article-card-img case-cover case-cover--pack">
+          <img src="images/case-cover-pack.webp" width="507" height="760" alt="発送用の段ボール箱" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">特注の採尿検査セットを納品</h3>
@@ -1202,6 +1232,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">身長体重計の搬送</h3>
@@ -1212,6 +1246,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">関東の検査拠点から関西の検査拠点へ</h3>
@@ -1222,6 +1260,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
+        <figure class="article-card-img case-cover case-cover--urban">
+          <img src="images/case-cover-urban.webp" width="760" height="507" alt="高架下を通る都市部の道路" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">都心の定期シャトル便</h3>
@@ -1232,6 +1274,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">都内病院から検査ラボへの搬入</h3>
@@ -1242,6 +1288,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--warehouse">
+          <img src="images/case-warehouse.webp" width="1100" height="1461" alt="荷物が並んだ倉庫内の保管棚" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉の物流センターから都内の検査拠点へ</h3>
@@ -1252,6 +1302,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">都心の午前回収とラボ搬入</h3>
@@ -1262,6 +1316,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">埼玉県内の病院搬送と拠点間輸送</h3>
@@ -1272,6 +1330,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--urban">
+          <img src="images/case-cover-urban.webp" width="760" height="507" alt="高架下を通る都市部の道路" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">千葉県内の施設への搬送</h3>
@@ -1282,6 +1344,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉北部から群馬の拠点へ</h3>
@@ -1292,6 +1358,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">多摩エリアから東京区部の検査拠点へ</h3>
@@ -1302,6 +1372,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--urban">
+          <img src="images/case-cover-urban.webp" width="760" height="507" alt="高架下を通る都市部の道路" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">東京区部を横断する午後の搬送</h3>
@@ -1312,6 +1386,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--night">
+          <img src="images/case-night-road.webp" width="1100" height="734" alt="照明が灯る夜間の道路と橋" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉県内の夕方以降の拠点間輸送</h3>
@@ -1322,6 +1400,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
+        <figure class="article-card-img case-cover case-cover--load">
+          <img src="images/case-cover-load.webp" width="760" height="507" alt="搬入口に並ぶ荷物と配送車" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉から千葉への県境を越えた搬送</h3>
@@ -1332,6 +1414,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
+        <figure class="article-card-img case-cover case-cover--lab">
+          <img src="images/case-cover-lab.webp" width="760" height="507" alt="検査室のラックに並んだ試験管" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">事業所で行う健診に伴う搬送</h3>
@@ -1342,6 +1428,10 @@
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
+        <figure class="article-card-img case-cover case-cover--pack">
+          <img src="images/case-cover-pack.webp" width="507" height="760" alt="発送用の段ボール箱" loading="lazy" decoding="async">
+          <figcaption>参考写真</figcaption>
+        </figure>
         <div class="article-card-body">
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">目印シール付き尿検査キットを納品</h3>
@@ -1438,6 +1528,7 @@
     <p>病院での回収と検査拠点への引き渡しを、一連の定期輸送として実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>病院発の定期便は、最初に集荷曜日と院内の受け渡し窓口が分かると、実際の動きに沿って相談できます。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-3">
@@ -1450,6 +1541,7 @@
     <p>通常のコース運行に加えて、引き取りの組み合わせが異なる運行にも対応しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>個別便の手配に加え、コースの組み替えや回収分の引き継ぎも含めて検討できます。まずは現在のコースと荷量をご共有ください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-4">
@@ -1462,6 +1554,7 @@
     <p>凍結検体の搬送を複数回実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>ご相談時には、指定温度帯・輸送中の記録の要否・容器のご用意の有無をお知らせください。条件を確認したうえで手配を検討します。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-5">
@@ -1474,6 +1567,7 @@
     <p>依頼のあった採尿検査セットを、指定された仕様で納品しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>新規のセット作成も、既存セットの仕様変更も相談できます。内容物の一覧や現行サンプルがあると、すり合わせが進めやすくなります。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Hümâ H. Yardım" target="_blank" rel="noopener">発送用の段ボール箱 / Unsplash</a></p>
   </template>
 
   <template id="case-column-6">
@@ -1486,6 +1580,7 @@
     <p>機器を指定先へ搬送する業務を完了しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>見積時に機器の寸法・重量・梱包状態をお知らせください。階段や段差がある場合は、搬入口の情報もあると判断しやすくなります。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-7">
@@ -1498,6 +1593,7 @@
     <p>関東・関西間の同区間で、複数回の検査拠点間輸送を実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>遠方の拠点への搬送は、到着希望日だけでなく、受け入れ可能な時間帯もお知らせください。集荷側の条件とあわせて検討できます。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-8">
@@ -1510,6 +1606,7 @@
     <p>区間を分けた運行と、追加の搬送を組み合わせた運行の両方を実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>既存の社内便や委託便を活かしながら、一部区間だけ外部委託する形もご相談いただけます。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/ayumi kubo" target="_blank" rel="noopener">高架下を通る都市部の道路 / Unsplash</a></p>
   </template>
 
   <template id="case-column-9">
@@ -1522,6 +1619,7 @@
     <p>同じ病院から同じ検査拠点への搬入を複数回実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>病院発の便では、集荷先の所在だけでなく、院内の受け渡し場所と、検査拠点の搬入締切をセットでお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-10">
@@ -1550,6 +1648,7 @@
     <p>朝の回収から検査拠点への搬入まで、同じ区間で繰り返し対応しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>午前中に搬入したい案件では、集荷開始時刻と、遅くとも何時までに届けたいかをお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-12">
@@ -1562,6 +1661,7 @@
     <p>病院と物流拠点という受け渡し条件の異なる場所を、一つの運行でカバーしました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>複数のご依頼をまとめたい場合は、固定したい時刻と前後に調整できる時刻を分けてお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-13">
@@ -1574,6 +1674,7 @@
     <p>通常日の搬送に加え、休診により一部の訪問が変わる日の搬送も実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>定期便をご相談いただく際は、曜日ごとの訪問先と、休診時に便自体が変更になるかもお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/ayumi kubo" target="_blank" rel="noopener">高架下を通る都市部の道路 / Unsplash</a></p>
   </template>
 
   <template id="case-column-14">
@@ -1586,6 +1687,7 @@
     <p>同じ県境をまたぐ区間で、複数回の搬送を実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>出発地と到着地でそれぞれ指定の時間がある場合は、両方をお知らせください。どちらを固定するかで組める便が変わります。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-15">
@@ -1598,6 +1700,7 @@
     <p>多摩エリアでの回収から東京区部での搬入まで、指定区間を輸送しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>都内の輸送でも、住所やおおよそのエリアが分かれば、荷物を引き取れる時間とあわせて相談できます。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-16">
@@ -1610,6 +1713,7 @@
     <p>午後の集荷枠で、指定された区部内の横断ルートを担当しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>遅い時間帯の集荷では、夕方までの納品が必要か、受け入れ時間に余裕があるかもあわせてお伝えください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/ayumi kubo" target="_blank" rel="noopener">高架下を通る都市部の道路 / Unsplash</a></p>
   </template>
 
   <template id="case-column-17">
@@ -1622,6 +1726,7 @@
     <p>日中の受付帯とは異なる時間の拠点間搬送を実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>夕方以降の輸送をご希望の場合は、集荷と搬入の両方について、時間と受け渡し方法をお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/FlyD" target="_blank" rel="noopener">照明が灯る夜間の道路と橋 / Unsplash</a></p>
   </template>
 
   <template id="case-column-18">
@@ -1634,6 +1739,7 @@
     <p>埼玉から千葉へ県境を越える搬送を完了しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>隣県への一件のご依頼からご相談いただけます。集荷先と納品先に加え、おおよその個数や荷姿をお知らせください。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Jerry Wei" target="_blank" rel="noopener">搬入口に並ぶ荷物と配送車 / Unsplash</a></p>
   </template>
 
   <template id="case-column-19">
@@ -1646,6 +1752,7 @@
     <p>健診事業者から指定された搬送業務を実施しました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>事業所健診など訪問先が変わる案件は、実施会場と日程、荷物の引き取りが可能になる時間を先に共有いただけると、手配の検討が進みます。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Nathan Rimoux" target="_blank" rel="noopener">検査室のラックに並んだ試験管 / Unsplash</a></p>
   </template>
 
   <template id="case-column-20">
@@ -1658,6 +1765,7 @@
     <p>表示の指定がある尿検査キットの納品を行いました。</p>
     <h3>総括・ご相談のポイント</h3>
     <p>既存キットの表示や同梱物を見直すときは、現行品と変更したい箇所をご共有ください。ご希望に沿って仕様を確認します。</p>
+    <p class="case-cover-credit">一覧の参考写真 · <a href="https://unsplash.com/photos/Hümâ H. Yardım" target="_blank" rel="noopener">発送用の段ボール箱 / Unsplash</a></p>
   </template>
 
 <!-- ════ 記事詳細モーダル ════ -->
