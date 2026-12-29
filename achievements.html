@@ -458,6 +458,18 @@
       box-shadow: 0 16px 48px rgba(13,43,94,0.13);
       border-color: rgba(197,168,100,0.4);
     }
+    .article-card[hidden], .articles-grid[hidden] { display: none; }
+    .delivery-case { cursor: default; }
+    .delivery-case:hover {
+      transform: none;
+      box-shadow: 0 4px 20px rgba(13,43,94,0.06);
+      border-color: var(--gray-light);
+    }
+    .delivery-case .article-card-title { flex: initial; }
+    .delivery-case .article-card-excerpt { margin-bottom: 0; }
+    .articles-grid + .articles-grid { margin-top: 28px; }
+    .articles-grid[hidden] + .articles-grid { margin-top: 0; }
+
     .article-card-img {
       width: 100%; height: 200px;
       object-fit: cover;
@@ -1082,15 +1094,161 @@
       <div class="section-eyebrow">Case Studies</div>
       <h2 class="section-title">導入事例・実績紹介</h2>
       <div class="gold-line"></div>
-      <p class="section-desc">MEDI ALPHA PLUSのクライアント様との取り組みおよび自社活動を、事例・レポート形式でご報告いたします。</p>
+      <p class="section-desc">検体輸送や定期集配、医療機器の配送、検査キットの納品など、実際に対応した事例をご紹介します。</p>
     </div>
 
-    <div class="articles-filter fade-up">
-      <button class="filter-btn active" data-filter="all">すべて</button>
-      <button class="filter-btn" data-filter="medical">医療機関</button>
-      <button class="filter-btn" data-filter="research">研究機関</button>
-      <button class="filter-btn" data-filter="logistics">物流改善</button>
-      <button class="filter-btn" data-filter="report">活動報告</button>
+    <div class="articles-filter fade-up" aria-label="実績のカテゴリー" role="group">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="filter-btn" data-filter="pickup" aria-pressed="false">施設への集配</button>
+      <button type="button" class="filter-btn" data-filter="route" aria-pressed="false">定期・巡回</button>
+      <button type="button" class="filter-btn" data-filter="hub" aria-pressed="false">拠点間・広域</button>
+      <button type="button" class="filter-btn" data-filter="cold" aria-pressed="false">温度管理</button>
+      <button type="button" class="filter-btn" data-filter="supply" aria-pressed="false">医療機器・資材</button>
+      <button type="button" class="filter-btn" data-filter="logistics" aria-pressed="false">物流改善</button>
+      <button type="button" class="filter-btn" data-filter="report" aria-pressed="false">活動報告</button>
+    </div>
+
+    <div class="articles-grid" id="deliveryCases">
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">東海から関東への夜間輸送</h3>
+          <p class="article-card-excerpt">東海の集荷拠点で夕方以降に荷物を引き取り、関東の検査拠点へ夜間に搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">三重県の病院から中部の検査拠点へ</h3>
+          <p class="article-card-excerpt">三重県内の病院で回収し、中部エリアの検査拠点へ定期的に搬入しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="route">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
+          <h3 class="article-card-title">医薬品卸の複数コースを集配</h3>
+          <p class="article-card-excerpt">医薬品卸の買い回り業務で、複数のコースに分かれた引き取り・配送を担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="cold">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">温度管理</span></div>
+          <h3 class="article-card-title">凍結検体の搬送</h3>
+          <p class="article-card-excerpt">凍結検体の指定先への搬送を実施しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="supply">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
+          <h3 class="article-card-title">特注の採尿検査セットを納品</h3>
+          <p class="article-card-excerpt">発注仕様に合わせた特注の採尿検査セットを納品しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="supply">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
+          <h3 class="article-card-title">身長体重計の搬送</h3>
+          <p class="article-card-excerpt">健診などで使われる身長体重計を、指定先へ搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">関東の検査拠点から関西の検査拠点へ</h3>
+          <p class="article-card-excerpt">関東と関西の検査拠点を結ぶ広域の拠点間輸送を行いました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="route">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
+          <h3 class="article-card-title">都心の定期シャトル便</h3>
+          <p class="article-card-excerpt">都心の複数拠点を結ぶ定期シャトル便を運行し、別エリアへの搬送にも対応しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">都内病院から検査ラボへの搬入</h3>
+          <p class="article-card-excerpt">都内西部の病院で引き取り、都心の検査ラボへ搬入しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">埼玉の物流センターから都内の検査拠点へ</h3>
+          <p class="article-card-excerpt">埼玉の物流センターと都内の検査拠点を結ぶ定期搬送を担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="route">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
+          <h3 class="article-card-title">都心の午前回収とラボ搬入</h3>
+          <p class="article-card-excerpt">都心の指定先で朝に回収し、都内の検査拠点へ搬入する定期便を担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">埼玉県内の病院搬送と拠点間輸送</h3>
+          <p class="article-card-excerpt">病院に関わる搬送と物流拠点間の輸送を、同じ運行で担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">千葉県内の施設への搬送</h3>
+          <p class="article-card-excerpt">千葉県内の施設を対象とした搬送を担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">埼玉北部から群馬の拠点へ</h3>
+          <p class="article-card-excerpt">埼玉県北部で引き取った荷物を、群馬県内の拠点へ搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">多摩エリアから東京区部の検査拠点へ</h3>
+          <p class="article-card-excerpt">多摩エリアの指定先で引き取り、東京区部の検査拠点へ搬入しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">東京区部を横断する午後の搬送</h3>
+          <p class="article-card-excerpt">東京区部東側で午後に回収し、区部西側の指定先へ搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">埼玉県内の夕方以降の拠点間輸送</h3>
+          <p class="article-card-excerpt">埼玉県東部からさいたま市内へ、夕方以降の時間帯に搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="hub">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
+          <h3 class="article-card-title">埼玉から千葉への県境を越えた搬送</h3>
+          <p class="article-card-excerpt">埼玉県内で引き取り、千葉県西部の指定先へ搬送しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="pickup">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
+          <h3 class="article-card-title">事業所で行う健診に伴う搬送</h3>
+          <p class="article-card-excerpt">健診事業者の依頼を受け、事業所での健診に伴う搬送を担当しました。</p>
+        </div>
+      </article>
+      <article class="article-card delivery-case" data-category="supply">
+        <div class="article-card-body">
+          <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
+          <h3 class="article-card-title">目印シール付き尿検査キットを納品</h3>
+          <p class="article-card-excerpt">使い方の目印となるシールを付けた仕様の尿検査キットを納品しました。</p>
+        </div>
+      </article>
     </div>
 
     <div class="articles-grid" id="articlesGrid">
@@ -1353,17 +1511,22 @@
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
   /* ──── フィルター ──── */
-  document.querySelectorAll('.filter-btn').forEach(btn => {
+  const filters = document.querySelectorAll('.filter-btn');
+  const articleGrids = document.querySelectorAll('#articles .articles-grid');
+  filters.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filters.forEach(filterButton => {
+        const selected = filterButton === btn;
+        filterButton.classList.toggle('active', selected);
+        filterButton.setAttribute('aria-pressed', String(selected));
+      });
       const filter = btn.dataset.filter;
-      document.querySelectorAll('.article-card[data-category]').forEach(card => {
-        if (filter === 'all' || card.dataset.category.includes(filter)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+      articleGrids.forEach(grid => {
+        const cards = [...grid.querySelectorAll('.article-card[data-category]')];
+        cards.forEach(card => {
+          card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+        });
+        grid.hidden = cards.every(card => card.hidden);
       });
     });
   });
