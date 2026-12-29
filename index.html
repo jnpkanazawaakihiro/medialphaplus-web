@@ -1545,6 +1545,17 @@
     /* ═══════════════════════════════════════════
        CHALLENGE SECTION — こんな課題ありませんか？
     ═══════════════════════════════════════════ */
+    .hero-challenge-transition {
+      height: clamp(80px, 10vw, 120px);
+      background: linear-gradient(180deg,
+        #c0d2e8 0%,
+        #b5c7de 16%,
+        #849ab6 38%,
+        #4c6384 61%,
+        #223654 83%,
+        #0e1e38 100%
+      );
+    }
     #challenge {
       background: linear-gradient(180deg,
         #0e1e38 0%,
@@ -1565,15 +1576,17 @@
         linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
       background-size: 50px 50px;
+      mask-image: linear-gradient(transparent, #000 96px);
       pointer-events: none;
     }
     #challenge::after {
       content: '';
       position: absolute;
-      top: -80px; left: 50%;
+      top: 0; left: 50%;
       transform: translateX(-50%);
       width: 600px; height: 300px;
       background: radial-gradient(ellipse, rgba(30,106,191,0.18) 0%, transparent 65%);
+      mask-image: linear-gradient(transparent, #000 96px);
       pointer-events: none;
     }
     .challenge-inner {
@@ -5871,41 +5884,7 @@
     <span class="hero-badge-pill"><i class="fa fa-bolt"></i>当日対応可・緊急対応可</span>
   </div>
 
-  <!-- TRANSITION: hero-info-band → challenge（グラデーション橋渡し） -->
-  <div style="
-    height: 120px;
-    background: linear-gradient(180deg,
-      #d0dcee 0%,
-      #b8cae0 20%,
-      #8aacc8 45%,
-      #3d6a9a 70%,
-      #1a3d6e 85%,
-      #0e1e38 100%
-    );
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-  ">
-    <!-- 装飾：微細グリッド（徐々に出現） -->
-    <div style="
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 50px 50px;
-      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
-      pointer-events: none;
-    "></div>
-    <!-- 波形SVG：上部（明色） -->
-    <svg style="position:absolute;top:0;left:0;width:100%;height:52px;" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,20 C200,40 400,5 720,22 C960,36 1200,8 1440,18 L1440,0 L0,0 Z" fill="#d0dcee" opacity="0.6"/>
-    </svg>
-    <!-- 波形SVG：下部（暗色） -->
-    <svg style="position:absolute;bottom:0;left:0;width:100%;height:52px;" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,28 C300,10 700,48 1080,22 C1240,12 1360,38 1440,30 L1440,52 L0,52 Z" fill="#0e1e38"/>
-    </svg>
-  </div>
+  <div class="hero-challenge-transition" aria-hidden="true"></div>
 
   <!-- ═══ CHALLENGE — こんな課題ありませんか？ ═══ -->
   <section id="challenge">
