@@ -314,24 +314,26 @@
     /* ═══════════════════════════════
        ABOUT HERO
     ═══════════════════════════════ */
-    .about-hero {
-      background: linear-gradient(135deg, #050e20 0%, #0a1628 40%, #0d2b5e 70%, #0a1628 100%);
-      padding: 100px 52px 88px;
-      position: relative; overflow: hidden;
+    .about-intro {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 85% 18%, rgba(21, 72, 152, 0.45), transparent 58%),
+        linear-gradient(180deg, #081425 0%, #0a182c 45%, #060f1e 100%);
     }
-    .about-hero::before {
-      content: ''; position: absolute; inset: 0;
+    .about-intro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background-image:
         linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px; pointer-events: none;
-    }
-    .about-hero::after {
-      content: ''; position: absolute; top: -100px; right: -100px;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(30,106,191,0.18) 0%, transparent 65%);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(#000 0%, #000 75%, transparent 100%);
       pointer-events: none;
     }
+    .about-hero { padding: 100px 52px 88px; }
     .about-hero-inner {
       max-width: 1100px; margin: 0 auto;
       display: flex; align-items: flex-end; justify-content: space-between;
@@ -421,17 +423,6 @@
       border-radius: 2px; margin: 18px 0 52px;
     }
     .sec-alt { background: var(--off-white); }
-    .sec-dark {
-      background: linear-gradient(160deg, #060f1e 0%, #0a1628 55%, #0d2040 100%);
-      position: relative; overflow: hidden;
-    }
-    .sec-dark::before {
-      content: ''; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 52px 52px; pointer-events: none;
-    }
 
     /* ═══════════════════════════════
        Wave Divider — グラデーション対応
@@ -1295,6 +1286,7 @@
 <!-- ══════════════════════════════
      ABOUT HERO
 ══════════════════════════════ -->
+<div class="about-intro">
 <section class="about-hero">
   <div class="about-hero-inner">
     <div class="about-hero-left">
@@ -1340,25 +1332,10 @@
   </div>
 </section>
 
-<!-- BRIDGE: hero → message (dark→darker) -->
-<div class="grad-bridge" style="background:linear-gradient(180deg,#0a1628 0%,#060f1e 100%);">
-  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0a1628"/>
-        <stop offset="100%" stop-color="#060f1e"/>
-      </linearGradient>
-    </defs>
-    <rect width="1440" height="120" fill="url(#wg1)"/>
-    <path d="M0,55 C180,100 400,20 680,65 C900,100 1140,28 1440,58 L1440,120 L0,120Z" fill="rgba(255,255,255,0.025)"/>
-    <path d="M0,75 C240,108 540,42 840,78 C1060,104 1280,48 1440,72 L1440,120 L0,120Z" fill="rgba(255,255,255,0.018)"/>
-  </svg>
-</div>
-
 <!-- ══════════════════════════════
      ① ごあいさつ
 ══════════════════════════════ -->
-<section class="sec sec-dark" id="message">
+<section class="sec" id="message">
   <div class="sec-inner" style="position:relative;z-index:1;">
 
     <div class="fade-up" style="margin-bottom:60px;">
@@ -1499,6 +1476,8 @@
 
   </div>
 </section>
+
+</div>
 
 <!-- BRIDGE: message → strengths (dark→white) -->
 <div class="grad-bridge" style="height:140px;">
