@@ -470,6 +470,48 @@
     .articles-grid + .articles-grid { margin-top: 28px; }
     .articles-grid[hidden] + .articles-grid { margin-top: 0; }
 
+    .case-read {
+      align-self: flex-start; min-height: 44px; margin-top: 14px;
+      border: 0; background: transparent; color: var(--blue);
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .case-read i { margin-left: 5px; }
+    .case-read:hover { text-decoration: underline; }
+    .case-read:focus-visible, .case-close:focus-visible {
+      outline: 2px solid var(--blue); outline-offset: 3px;
+    }
+    .case-dialog {
+      width: min(860px, calc(100% - 24px)); max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px); margin: auto;
+      border: 1px solid var(--gray-light); border-radius: 20px;
+      padding: 0; background: #fff; overflow: auto; overscroll-behavior: contain;
+      box-shadow: 0 32px 80px rgba(5,14,32,0.35);
+    }
+    .case-dialog::backdrop { background: rgba(5,14,32,0.76); backdrop-filter: blur(4px); }
+    body:has(.case-dialog[open]) { overflow: hidden; }
+    .case-dialog-tools {
+      display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 1;
+      padding: 8px clamp(14px, 4vw, 32px);
+      background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--gray-light);
+    }
+    .case-close {
+      min-height: 44px; border: 1px solid var(--gray-light); border-radius: 8px;
+      background: var(--off-white); color: var(--navy); padding: 0 14px;
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .case-dialog .modal-body { padding: clamp(20px, 5vw, 48px); }
+    .case-dialog .modal-title { margin-bottom: 20px; }
+    .case-dialog .case-column-lead { color: var(--navy); font-weight: 700; }
+    .case-photo { margin: 24px 0; }
+    .case-photo img {
+      width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+      display: block; border-radius: 12px;
+    }
+    .case-photo figcaption { color: var(--text-light); font-size: 11px; margin-top: 8px; }
+    .case-photo a { color: var(--blue); }
+    .case-contact {
+      margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--gray-light);
+    }
     .article-card-img {
       width: 100%; height: 200px;
       object-fit: cover;
@@ -1114,6 +1156,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">東海から関東への夜間輸送</h3>
           <p class="article-card-excerpt">東海の集荷拠点で夕方以降に荷物を引き取り、関東の検査拠点へ夜間に搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-1" aria-haspopup="dialog" aria-label="東海から関東への夜間輸送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1121,6 +1166,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">三重県の病院から中部の検査拠点へ</h3>
           <p class="article-card-excerpt">三重県内の病院で回収し、中部エリアの検査拠点へ定期的に搬入しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-2" aria-haspopup="dialog" aria-label="三重県の病院から中部の検査拠点への事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
@@ -1128,6 +1176,9 @@
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">医薬品卸の複数コースを集配</h3>
           <p class="article-card-excerpt">医薬品卸の買い回り業務で、複数のコースに分かれた引き取り・配送を担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-3" aria-haspopup="dialog" aria-label="医薬品卸の複数コースを集配の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="cold">
@@ -1135,6 +1186,9 @@
           <div class="article-card-meta"><span class="article-tag">温度管理</span></div>
           <h3 class="article-card-title">凍結検体の搬送</h3>
           <p class="article-card-excerpt">凍結検体の指定先への搬送を実施しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-4" aria-haspopup="dialog" aria-label="凍結検体の搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
@@ -1142,6 +1196,9 @@
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">特注の採尿検査セットを納品</h3>
           <p class="article-card-excerpt">発注仕様に合わせた特注の採尿検査セットを納品しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-5" aria-haspopup="dialog" aria-label="特注の採尿検査セットを納品の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
@@ -1149,6 +1206,9 @@
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">身長体重計の搬送</h3>
           <p class="article-card-excerpt">健診などで使われる身長体重計を、指定先へ搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-6" aria-haspopup="dialog" aria-label="身長体重計の搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
@@ -1156,6 +1216,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">関東の検査拠点から関西の検査拠点へ</h3>
           <p class="article-card-excerpt">関東と関西の検査拠点を結ぶ広域の拠点間輸送を行いました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-7" aria-haspopup="dialog" aria-label="関東の検査拠点から関西の検査拠点への事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
@@ -1163,6 +1226,9 @@
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">都心の定期シャトル便</h3>
           <p class="article-card-excerpt">都心の複数拠点を結ぶ定期シャトル便を運行し、別エリアへの搬送にも対応しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-8" aria-haspopup="dialog" aria-label="都心の定期シャトル便の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1170,6 +1236,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">都内病院から検査ラボへの搬入</h3>
           <p class="article-card-excerpt">都内西部の病院で引き取り、都心の検査ラボへ搬入しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-9" aria-haspopup="dialog" aria-label="都内病院から検査ラボへの搬入の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
@@ -1177,6 +1246,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉の物流センターから都内の検査拠点へ</h3>
           <p class="article-card-excerpt">埼玉の物流センターと都内の検査拠点を結ぶ定期搬送を担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-10" aria-haspopup="dialog" aria-label="埼玉の物流センターから都内の検査拠点への事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="route">
@@ -1184,6 +1256,9 @@
           <div class="article-card-meta"><span class="article-tag">定期・巡回</span></div>
           <h3 class="article-card-title">都心の午前回収とラボ搬入</h3>
           <p class="article-card-excerpt">都心の指定先で朝に回収し、都内の検査拠点へ搬入する定期便を担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-11" aria-haspopup="dialog" aria-label="都心の午前回収とラボ搬入の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1191,6 +1266,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">埼玉県内の病院搬送と拠点間輸送</h3>
           <p class="article-card-excerpt">病院に関わる搬送と物流拠点間の輸送を、同じ運行で担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-12" aria-haspopup="dialog" aria-label="埼玉県内の病院搬送と拠点間輸送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1198,6 +1276,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">千葉県内の施設への搬送</h3>
           <p class="article-card-excerpt">千葉県内の施設を対象とした搬送を担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-13" aria-haspopup="dialog" aria-label="千葉県内の施設への搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
@@ -1205,6 +1286,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉北部から群馬の拠点へ</h3>
           <p class="article-card-excerpt">埼玉県北部で引き取った荷物を、群馬県内の拠点へ搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-14" aria-haspopup="dialog" aria-label="埼玉北部から群馬の拠点への事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1212,6 +1296,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">多摩エリアから東京区部の検査拠点へ</h3>
           <p class="article-card-excerpt">多摩エリアの指定先で引き取り、東京区部の検査拠点へ搬入しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-15" aria-haspopup="dialog" aria-label="多摩エリアから東京区部の検査拠点への事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1219,6 +1306,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">東京区部を横断する午後の搬送</h3>
           <p class="article-card-excerpt">東京区部東側で午後に回収し、区部西側の指定先へ搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-16" aria-haspopup="dialog" aria-label="東京区部を横断する午後の搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
@@ -1226,6 +1316,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉県内の夕方以降の拠点間輸送</h3>
           <p class="article-card-excerpt">埼玉県東部からさいたま市内へ、夕方以降の時間帯に搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-17" aria-haspopup="dialog" aria-label="埼玉県内の夕方以降の拠点間輸送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="hub">
@@ -1233,6 +1326,9 @@
           <div class="article-card-meta"><span class="article-tag">拠点間・広域</span></div>
           <h3 class="article-card-title">埼玉から千葉への県境を越えた搬送</h3>
           <p class="article-card-excerpt">埼玉県内で引き取り、千葉県西部の指定先へ搬送しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-18" aria-haspopup="dialog" aria-label="埼玉から千葉への県境を越えた搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="pickup">
@@ -1240,6 +1336,9 @@
           <div class="article-card-meta"><span class="article-tag">施設への集配</span></div>
           <h3 class="article-card-title">事業所で行う健診に伴う搬送</h3>
           <p class="article-card-excerpt">健診事業者の依頼を受け、事業所での健診に伴う搬送を担当しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-19" aria-haspopup="dialog" aria-label="事業所で行う健診に伴う搬送の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
       <article class="article-card delivery-case" data-category="supply">
@@ -1247,6 +1346,9 @@
           <div class="article-card-meta"><span class="article-tag">医療機器・資材</span></div>
           <h3 class="article-card-title">目印シール付き尿検査キットを納品</h3>
           <p class="article-card-excerpt">使い方の目印となるシールを付けた仕様の尿検査キットを納品しました。</p>
+          <button type="button" class="case-read" data-case-column="case-column-20" aria-haspopup="dialog" aria-label="目印シール付き尿検査キットを納品の事例を読む">
+            事例を読む <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </article>
     </div>
@@ -1295,6 +1397,268 @@
     </div>
   </div>
 </section>
+
+<dialog id="caseDialog" class="case-dialog" aria-labelledby="caseColumnTitle">
+  <form class="case-dialog-tools" method="dialog">
+    <button type="submit" class="case-close" autofocus>閉じる <i class="fa fa-times" aria-hidden="true"></i></button>
+  </form>
+  <article class="modal-body">
+    <div class="modal-meta"><span id="caseColumnCategory" class="article-tag"></span></div>
+    <h2 class="modal-title" id="caseColumnTitle"></h2>
+    <div class="modal-content" id="caseColumnContent"></div>
+    <div class="case-contact">
+      <a class="modal-cta-btn" href="form.html">同じような案件を相談する <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </article>
+</dialog>
+
+  <template id="case-column-1">
+    <p class="case-column-lead">東海の集荷拠点で夕方以降に荷物を引き取り、関東の検査拠点へ夜間に搬送しました。</p>
+    <figure class="case-photo">
+      <img src="images/case-night-road.webp" width="1100" height="734" alt="夜間に照明が灯る東京の橋と道路" decoding="async">
+      <figcaption>夜間輸送をイメージした参考写真 · <a href="https://unsplash.com/photos/white-bridge-with-lights-during-night-time-wDAcLiOSXes" target="_blank" rel="noopener">FlyD / Unsplash</a></figcaption>
+    </figure>
+    <h3>業務の背景</h3>
+    <p>営業を終える時間帯の集荷と、翌未明の検査拠点への搬入をつなぐ案件です。距離だけでなく、両拠点が荷物を受け渡せる時間帯が、運行の組み方を決めます。</p>
+    <h3>運用と対応</h3>
+    <p>東海側の拠点で夜間に荷物を引き取り、そのまま関東側の検査拠点まで運ぶ定期便を担当しました。集荷側と搬入側で日付をまたぐ運用です。</p>
+    <h3>実施結果</h3>
+    <p>東海で引き取った荷物を、翌未明に関東の検査拠点へ搬入する便を複数回運行しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>夜間便を検討する際は、集荷できる最も早い時間と、搬入を終えたい時刻の両方をお知らせください。</p>
+  </template>
+
+  <template id="case-column-2">
+    <p class="case-column-lead">三重県内の病院で回収し、中部エリアの検査拠点へ定期的に搬入しました。</p>
+    <h3>業務の背景</h3>
+    <p>病院で回収した荷物を、同じ地域の検査拠点に引き渡す定期案件です。病院と検査拠点では、荷物を受け渡す場所や担当窓口が異なります。</p>
+    <h3>運用と対応</h3>
+    <p>三重県内の病院から中部エリアの検査拠点まで、同じ区間の回収・搬入を繰り返し担当しました。</p>
+    <h3>実施結果</h3>
+    <p>病院での回収と検査拠点への引き渡しを、一連の定期輸送として実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>病院発の定期便は、最初に集荷曜日と院内の受け渡し窓口が分かると、実際の動きに沿って相談できます。</p>
+  </template>
+
+  <template id="case-column-3">
+    <p class="case-column-lead">医薬品卸の買い回り業務で、複数のコースに分かれた引き取り・配送を担当しました。</p>
+    <h3>業務の背景</h3>
+    <p>医薬品卸の買い回りでは、複数のコースで引き取りや配送が発生します。便ごとの荷量や立ち寄り先に応じて、全体を見ながら組み立てる必要があります。</p>
+    <h3>運用と対応</h3>
+    <p>複数のコースを担当し、一部の運行では別コースで引き取る分もあわせて回収し、指定拠点へ搬送しました。</p>
+    <h3>実施結果</h3>
+    <p>通常のコース運行に加えて、引き取りの組み合わせが異なる運行にも対応しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>個別便の手配に加え、コースの組み替えや回収分の引き継ぎも含めて検討できます。まずは現在のコースと荷量をご共有ください。</p>
+  </template>
+
+  <template id="case-column-4">
+    <p class="case-column-lead">凍結検体の指定先への搬送を実施しました。</p>
+    <h3>業務の背景</h3>
+    <p>凍結検体は、搬送先や時刻に加えて、依頼者が定める温度条件を事前に確認する必要があります。容器や受け渡しの条件も荷物によって変わります。</p>
+    <h3>運用と対応</h3>
+    <p>凍結検体として依頼された荷物を引き取り、指定先まで搬送する便を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>凍結検体の搬送を複数回実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>ご相談時には、指定温度帯・輸送中の記録の要否・容器のご用意の有無をお知らせください。条件を確認したうえで手配を検討します。</p>
+  </template>
+
+  <template id="case-column-5">
+    <p class="case-column-lead">発注仕様に合わせた特注の採尿検査セットを納品しました。</p>
+    <h3>業務の背景</h3>
+    <p>採尿検査セットは、同じ用途でも内容物や包装が発注先の運用によって異なります。既製品をそのまま納める方法では、現場での使い方に合わないことがあります。</p>
+    <h3>運用と対応</h3>
+    <p>特注の発注仕様に沿った採尿検査セットを手配し、指定先へ納品しました。</p>
+    <h3>実施結果</h3>
+    <p>依頼のあった採尿検査セットを、指定された仕様で納品しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>新規のセット作成も、既存セットの仕様変更も相談できます。内容物の一覧や現行サンプルがあると、すり合わせが進めやすくなります。</p>
+  </template>
+
+  <template id="case-column-6">
+    <p class="case-column-lead">健診などで使われる身長体重計を、指定先へ搬送しました。</p>
+    <h3>業務の背景</h3>
+    <p>身長体重計のような医療機器は、一般の箱荷物と異なり、外寸や形状によって積み込み方法が変わります。搬入口から設置場所までの経路も確認事項になります。</p>
+    <h3>運用と対応</h3>
+    <p>身長体重計を引き取り、指定先までの搬送を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>機器を指定先へ搬送する業務を完了しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>見積時に機器の寸法・重量・梱包状態をお知らせください。階段や段差がある場合は、搬入口の情報もあると判断しやすくなります。</p>
+  </template>
+
+  <template id="case-column-7">
+    <p class="case-column-lead">関東と関西の検査拠点を結ぶ広域の拠点間輸送を行いました。</p>
+    <h3>業務の背景</h3>
+    <p>離れた地域の検査拠点を結ぶ場合、出発地と到着地の受け渡し条件を、別々に把握する必要があります。長距離便では到着側の受け入れ予定が運行を左右します。</p>
+    <h3>運用と対応</h3>
+    <p>関東の検査拠点で荷物を引き取り、関西の検査拠点へ運ぶ広域搬送を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>関東・関西間の同区間で、複数回の検査拠点間輸送を実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>遠方の拠点への搬送は、到着希望日だけでなく、受け入れ可能な時間帯もお知らせください。集荷側の条件とあわせて検討できます。</p>
+  </template>
+
+  <template id="case-column-8">
+    <p class="case-column-lead">都心の複数拠点を結ぶ定期シャトル便を運行し、別エリアへの搬送にも対応しました。</p>
+    <h3>業務の背景</h3>
+    <p>都心の定期シャトルでは、拠点を結ぶ既存の動線に、別方面への搬送をどのように組み込むかが課題になります。</p>
+    <h3>運用と対応</h3>
+    <p>シャトルの一部区間を担当する便と、シャトルに別方面への搬送を組み合わせた便を運行しました。</p>
+    <h3>実施結果</h3>
+    <p>区間を分けた運行と、追加の搬送を組み合わせた運行の両方を実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>既存の社内便や委託便を活かしながら、一部区間だけ外部委託する形もご相談いただけます。</p>
+  </template>
+
+  <template id="case-column-9">
+    <p class="case-column-lead">都内西部の病院で引き取り、都心の検査ラボへ搬入しました。</p>
+    <h3>業務の背景</h3>
+    <p>病院からラボへ直接搬送する場合、病院側の引き取り枠と検査拠点側の受け入れ枠をつなぐことが必要です。</p>
+    <h3>運用と対応</h3>
+    <p>都内西部の病院で指定の時間帯に引き取り、都内の検査ラボに搬入する区間を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>同じ病院から同じ検査拠点への搬入を複数回実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>病院発の便では、集荷先の所在だけでなく、院内の受け渡し場所と、検査拠点の搬入締切をセットでお知らせください。</p>
+  </template>
+
+  <template id="case-column-10">
+    <p class="case-column-lead">埼玉の物流センターと都内の検査拠点を結ぶ定期搬送を担当しました。</p>
+    <figure class="case-photo">
+      <img src="images/case-warehouse.webp" width="1100" height="1461" alt="棚に荷物が並ぶ物流倉庫" decoding="async">
+      <figcaption>物流センターの参考写真 · <a href="https://unsplash.com/photos/a-warehouse-filled-with-lots-of-boxes-and-pallets-28b8xlTT5t4" target="_blank" rel="noopener">Ashley / Unsplash</a></figcaption>
+    </figure>
+    <h3>業務の背景</h3>
+    <p>物流センターと検査拠点を結ぶ定期便では、荷物を準備できる時間と搬入先の受け入れ条件をそろえることが重要です。</p>
+    <h3>運用と対応</h3>
+    <p>埼玉の物流センターで引き取り、都内の検査拠点に搬入する区間を定期的に運行しました。</p>
+    <h3>実施結果</h3>
+    <p>物流センターを起点とする検査拠点への搬入を、複数日にわたって実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>センター発の定期便を検討する際は、荷揃えが終わる時間、荷姿、搬入側の受け入れ時間をご共有ください。</p>
+  </template>
+
+  <template id="case-column-11">
+    <p class="case-column-lead">都心の指定先で朝に回収し、都内の検査拠点へ搬入する定期便を担当しました。</p>
+    <h3>業務の背景</h3>
+    <p>朝に回収した荷物をその日の運用につなげるには、回収先が荷物を渡せる時刻と、検査拠点が受け入れられる時刻の両方が重要です。</p>
+    <h3>運用と対応</h3>
+    <p>都心の指定先で朝に回収し、同じ都内の検査拠点へ引き渡す便を定期的に担当しました。</p>
+    <h3>実施結果</h3>
+    <p>朝の回収から検査拠点への搬入まで、同じ区間で繰り返し対応しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>午前中に搬入したい案件では、集荷開始時刻と、遅くとも何時までに届けたいかをお知らせください。</p>
+  </template>
+
+  <template id="case-column-12">
+    <p class="case-column-lead">病院に関わる搬送と物流拠点間の輸送を、同じ運行で担当しました。</p>
+    <h3>業務の背景</h3>
+    <p>病院への対応と拠点間の荷物移動が同時に発生するときは、各拠点の受け入れ条件を一つの運行に収められるかがポイントになります。</p>
+    <h3>運用と対応</h3>
+    <p>埼玉県内の病院に関わる搬送に加え、物流拠点を結ぶ搬送も同じ運行で担当しました。</p>
+    <h3>実施結果</h3>
+    <p>病院と物流拠点という受け渡し条件の異なる場所を、一つの運行でカバーしました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>複数のご依頼をまとめたい場合は、固定したい時刻と前後に調整できる時刻を分けてお知らせください。</p>
+  </template>
+
+  <template id="case-column-13">
+    <p class="case-column-lead">千葉県内の施設を対象とした搬送を担当しました。</p>
+    <h3>業務の背景</h3>
+    <p>施設への定期的な搬送では、曜日で受け入れ先が変わる場合があります。休診日などで通常と異なる運行が必要になることもあります。</p>
+    <h3>運用と対応</h3>
+    <p>千葉県内の施設への搬送を担当し、一部施設が休診の日にも、当日の運行内容に沿って対応しました。</p>
+    <h3>実施結果</h3>
+    <p>通常日の搬送に加え、休診により一部の訪問が変わる日の搬送も実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>定期便をご相談いただく際は、曜日ごとの訪問先と、休診時に便自体が変更になるかもお知らせください。</p>
+  </template>
+
+  <template id="case-column-14">
+    <p class="case-column-lead">埼玉県北部で引き取った荷物を、群馬県内の拠点へ搬送しました。</p>
+    <h3>業務の背景</h3>
+    <p>県境を越える輸送では、依頼元の集荷条件と到着先の受け入れ条件を、区間全体で考える必要があります。</p>
+    <h3>運用と対応</h3>
+    <p>埼玉県北部で荷物を引き取り、群馬県内の拠点へ搬送する便を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>同じ県境をまたぐ区間で、複数回の搬送を実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>出発地と到着地でそれぞれ指定の時間がある場合は、両方をお知らせください。どちらを固定するかで組める便が変わります。</p>
+  </template>
+
+  <template id="case-column-15">
+    <p class="case-column-lead">多摩エリアの指定先で引き取り、東京区部の検査拠点へ搬入しました。</p>
+    <h3>業務の背景</h3>
+    <p>同じ東京都内でも、多摩エリアと区部では移動距離や所要時間が異なります。集荷場所と搬入締切が分かると、運行の見通しを立てやすくなります。</p>
+    <h3>運用と対応</h3>
+    <p>多摩エリアの指定先で引き取り、東京区部の検査拠点まで搬送しました。</p>
+    <h3>実施結果</h3>
+    <p>多摩エリアでの回収から東京区部での搬入まで、指定区間を輸送しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>都内の輸送でも、住所やおおよそのエリアが分かれば、荷物を引き取れる時間とあわせて相談できます。</p>
+  </template>
+
+  <template id="case-column-16">
+    <p class="case-column-lead">東京区部東側で午後に回収し、区部西側の指定先へ搬送しました。</p>
+    <h3>業務の背景</h3>
+    <p>東京区部を横断する便は、直線距離だけでなく、午後の道路状況も考慮した時間設定が必要です。</p>
+    <h3>運用と対応</h3>
+    <p>東京区部東側の指定先で午後に引き取り、区部西側の指定先まで搬送しました。</p>
+    <h3>実施結果</h3>
+    <p>午後の集荷枠で、指定された区部内の横断ルートを担当しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>遅い時間帯の集荷では、夕方までの納品が必要か、受け入れ時間に余裕があるかもあわせてお伝えください。</p>
+  </template>
+
+  <template id="case-column-17">
+    <p class="case-column-lead">埼玉県東部からさいたま市内へ、夕方以降の時間帯に搬送しました。</p>
+    <h3>業務の背景</h3>
+    <p>日中の便に乗せられない荷物には、夕方以降の引き取りが必要になることがあります。夜間帯は搬入先が受け取れるかの確認が要点です。</p>
+    <h3>運用と対応</h3>
+    <p>埼玉県東部で夕方以降に引き取り、さいたま市内の指定拠点まで搬送しました。</p>
+    <h3>実施結果</h3>
+    <p>日中の受付帯とは異なる時間の拠点間搬送を実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>夕方以降の輸送をご希望の場合は、集荷と搬入の両方について、時間と受け渡し方法をお知らせください。</p>
+  </template>
+
+  <template id="case-column-18">
+    <p class="case-column-lead">埼玉県内で引き取り、千葉県西部の指定先へ搬送しました。</p>
+    <h3>業務の背景</h3>
+    <p>近隣県でも、集荷先・配送先の組み合わせによって必要な時間が変わります。今回の対象は、埼玉県から千葉県へ向かう搬送です。</p>
+    <h3>運用と対応</h3>
+    <p>埼玉県内の指定先で荷物を受け取り、千葉県西部の指定先へ届ける区間を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>埼玉から千葉へ県境を越える搬送を完了しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>隣県への一件のご依頼からご相談いただけます。集荷先と納品先に加え、おおよその個数や荷姿をお知らせください。</p>
+  </template>
+
+  <template id="case-column-19">
+    <p class="case-column-lead">健診事業者の依頼を受け、事業所での健診に伴う搬送を担当しました。</p>
+    <h3>業務の背景</h3>
+    <p>事業所での健診に伴う搬送では、健診を行う場所と、その場所で荷物が引き渡せる時間帯を確認する必要があります。</p>
+    <h3>運用と対応</h3>
+    <p>健診事業者からの依頼を受け、事業所での健診に伴う荷物の搬送を担当しました。</p>
+    <h3>実施結果</h3>
+    <p>健診事業者から指定された搬送業務を実施しました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>事業所健診など訪問先が変わる案件は、実施会場と日程、荷物の引き取りが可能になる時間を先に共有いただけると、手配の検討が進みます。</p>
+  </template>
+
+  <template id="case-column-20">
+    <p class="case-column-lead">使い方の目印となるシールを付けた仕様の尿検査キットを納品しました。</p>
+    <h3>業務の背景</h3>
+    <p>尿検査キットでは、同梱物の構成に加え、使用時にどこを確認すればよいかを示す表示も、注文仕様に含まれることがあります。</p>
+    <h3>運用と対応</h3>
+    <p>使い方の目印となるシールを付けた仕様の尿検査キットを手配し、指定先へ納品しました。</p>
+    <h3>実施結果</h3>
+    <p>表示の指定がある尿検査キットの納品を行いました。</p>
+    <h3>総括・ご相談のポイント</h3>
+    <p>既存キットの表示や同梱物を見直すときは、現行品と変更したい箇所をご共有ください。ご希望に沿って仕様を確認します。</p>
+  </template>
 
 <!-- ════ 記事詳細モーダル ════ -->
 <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
@@ -1529,6 +1893,24 @@
         grid.hidden = cards.every(card => card.hidden);
       });
     });
+  });
+
+  /* 実績コラム */
+  const caseDialog = document.getElementById('caseDialog');
+  const caseColumnTitle = document.getElementById('caseColumnTitle');
+  const caseColumnCategory = document.getElementById('caseColumnCategory');
+  const caseColumnContent = document.getElementById('caseColumnContent');
+  document.getElementById('deliveryCases').addEventListener('click', event => {
+    const button = event.target.closest('[data-case-column]');
+    if (!button) return;
+
+    const card = button.closest('.delivery-case');
+    const template = document.getElementById(button.dataset.caseColumn);
+    caseColumnTitle.textContent = card.querySelector('.article-card-title').textContent;
+    caseColumnCategory.textContent = card.querySelector('.article-tag').textContent;
+    caseColumnContent.replaceChildren(template.content.cloneNode(true));
+    caseDialog.showModal();
+    caseDialog.scrollTop = 0;
   });
 
   /* ──── ハンバーガーメニュー ──── */
