@@ -4,7 +4,7 @@
   <!-- トップページ（最重要） -->
   <url>
     <loc>https://www.medialphaplus.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -83,4 +83,6 @@
     <priority>0.3</priority>
   </url>
 
+  <url><loc>https://www.medialphaplus.com/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://www.medialphaplus.com/blog/2027-01-02/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

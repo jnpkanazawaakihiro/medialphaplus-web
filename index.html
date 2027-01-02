@@ -5491,6 +5491,22 @@
 @media(prefers-reduced-motion:reduce){.fade-up{opacity:1!important;transform:none!important;transition:none!important}.hero-catch-title{animation:none!important;opacity:1!important}.srv-circle-card *{transition:none!important}}
 </style>
 <noscript><style>.fade-up,.hero-catch-title{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
+  <style>
+    .map-journal { max-width:1240px; width:calc(100% - 80px); margin:34px auto 0; border-top:1px solid #ced9e6; border-bottom:1px solid #ced9e6; display:flex; align-items:center; gap:24px; padding:24px 0; font-family:'Noto Sans JP',sans-serif; color:var(--navy); }
+    .map-journal a { color:inherit; text-decoration:none; }
+    .map-journal a:hover { text-decoration:underline; text-underline-offset:5px; }
+    .map-journal .map-heading { flex:none; padding-right:24px; border-right:1px solid #ced9e6; font-size:17px; font-weight:700; }
+    .map-journal .map-heading small { display:block; font:12px Georgia,serif; letter-spacing:.18em; color:#926620; margin-bottom:4px; }
+    .map-journal .map-lead { display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap; font-size:15px; line-height:1.8; flex:1; }
+    .map-lead time { color:#566982; font:15px Georgia,serif; letter-spacing:.06em; }
+    .map-journal .map-more { font-size:13px; font-weight:bold; white-space:nowrap; }
+    @media(max-width:1399px) { #navLinks .map-journal-tab { display:none; } }
+    @media(max-width:767px) {
+      .map-journal { width:calc(100% - 40px); margin-top:20px; gap:15px; flex-wrap:wrap; justify-content:space-between; padding:20px 0; }
+      .map-journal .map-heading { border:0; padding:0; }
+      .map-journal .map-lead { order:3; flex-basis:100%; flex-direction:column; align-items:flex-start; }
+    }
+  </style>
 </head>
 <body>
 
@@ -5527,6 +5543,7 @@
       <li><a href="pricing.html">料金表</a></li>
       <li><a href="vehicles.html">車輌情報</a></li>
       <li><a href="about.html">会社概要</a></li>
+      <li class="map-journal-tab"><a href="/blog/">ブログ</a></li>
     </ul>
 
     <!-- 右エリア：電話カード ＋ 見積依頼CTAボタン -->
@@ -5603,6 +5620,11 @@
       <a href="about.html" class="mobile-link" onclick="closeMobileNav()">
         <i class="fa fa-building" style="color:var(--blue);font-size:11px;"></i>会社概要
       </a>
+      <a href="/blog/" class="mobile-link" onclick="closeMobileNav()">
+        <i class="fa fa-book-open" style="color:var(--blue);font-size:11px;"></i>公式ブログ
+      </a>
+
+
 
       <!-- 見積依頼 CTAボタン -->
       <a href="https://medialphaplus.myshopify.com/pages/%E3%81%8A%E8%A6%8B%E7%A9%8D-1" target="_blank" rel="noopener" class="mobile-estimate" onclick="closeMobileNav()">
@@ -5962,6 +5984,27 @@
       <path d="M0,35 C200,65 450,15 720,40 C960,60 1200,18 1440,38 L1440,90 L0,90 Z" fill="#ffffff"/>
     </svg>
   </div>
+
+  <aside aria-label="公式ブログ" class="map-journal">
+    <a class="map-heading" href="/blog/"><small lang="en">BLOG</small>公式ブログ</a>
+    <a class="map-lead" id="map-latest-post" href="/blog/"><span>医療輸送や検査キットの準備にまつわる工夫、私たちの取り組みをお届けします。</span></a>
+    <a class="map-more" href="/blog/">記事一覧　→</a>
+  </aside>
+  <script>
+    (() => {
+      const link = document.getElementById('map-latest-post');
+      fetch('/blog/posts.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : []).then(posts => {
+        const post = posts[0];
+        if (!post || !/^\d{4}-\d{2}-\d{2}$/.test(post.date) || !post.title) return;
+        const time = document.createElement('time');
+        time.dateTime = post.date;
+        time.textContent = post.date.split('-').join('.');
+        link.querySelector('span').textContent = post.title;
+        link.prepend(time);
+        link.href = '/blog/' + post.date + '/';
+      }).catch(() => {});
+    })();
+  </script>
 
   <!-- ═══ SOCIAL CONNECT ═══ -->
   <section id="social-connect">
@@ -7455,6 +7498,7 @@
             <li><a href="achievements.html">実績・事例</a></li>
             <li><a href="vehicles.html">車輌情報</a></li>
             <li><a href="about.html">会社概要</a></li>
+            <li><a href="/blog/">公式ブログ</a></li>
           </ul>
         </div>
 
